@@ -30,7 +30,7 @@ h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:.6em}h3{font-size:24px}p{margi
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw - 12px,6px);border-bottom:1px solid var(--line);scrollbar-width:none}
 nav a{flex:none;min-height:52px;display:flex;align-items:center;padding:0 6px;color:var(--ink);text-decoration:none;font-size:16px}nav a:hover{text-decoration:underline}
-nav a:first-child{font:600 19px Jost,sans-serif;margin-right:auto}
+@media(min-width:1100px) and (max-width:1330px){nav a:not(:first-child){font-size:15px;padding:0 5px}}nav a:first-child{font:600 19px Jost,sans-serif;margin-right:auto}
 header{position:relative;background:#4582ba;color:#fff;overflow:hidden;display:grid;min-height:min(56vw,760px)}
 header picture{position:absolute;inset:0}header picture img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 header::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0f2a4ab8,#0f2a4a66 38%,#0f2a4a00 62%)}
@@ -39,7 +39,7 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 .next{background:#2a191b;color:#fff;padding:18px 22px;max-width:430px;border-radius:4px}.next p{margin:0}.next strong{display:block;font:600 clamp(26px,3vw,34px)/1.15 Jost,sans-serif;margin:2px 0 4px;color:var(--sun)}
 @media(max-width:640px){header{display:block;min-height:0}header .t{padding:26px 18px 0}header picture{position:relative;display:block}header picture img{height:auto;max-height:480px}header::after{display:none}header picture::before{content:"";position:absolute;inset:0 0 auto;height:70px;background:linear-gradient(#4582ba,#4582ba00);z-index:1}}
 </style>
-<nav aria-label="Sezioni"><a href="#inizio">San Giuseppe</a><a href="#orari">Messe</a><a href="#avvisi">Avvisi</a><a href="#oratorio">Oratorio</a><a href="#attivita">Attività</a><a href="#spazi">Locali</a><a href="#ascolto">Ascolto</a><a href="#catechismo">Catechismo</a><a href="#adulti">Catechesi adulti</a><a href="#cinelux">Cine Lux</a><a href="#sacramenti">Sacramenti</a><a href="#storia">Storia</a><a href="#veloces">S.G. Veloces</a><a href="#contatti">Contatti</a></nav>
+<nav aria-label="Sezioni"><a href="#inizio">San Giuseppe</a><a href="#orari">Messe</a><a href="#parrocchia">Parrocchia</a><a href="#avvisi">Avvisi</a><a href="#oratorio">Oratorio</a><a href="#attivita">Attività</a><a href="#spazi">Locali</a><a href="#ascolto">Ascolto</a><a href="#catechismo">Catechismo</a><a href="#adulti">Catechesi adulti</a><a href="#cinelux">Cine Lux</a><a href="#sacramenti">Sacramenti</a><a href="#veloces">S.G. Veloces</a><a href="#contatti">Contatti</a></nav>
 <header id="inizio">
 <div class="t"><h1>Parrocchia San Giuseppe</h1><p>Vercelli, rione Cervetto</p>
 <div class="next"><p id="nl">Messe della domenica</p><strong id="nm">ore 9.00 e 11.00</strong><p id="nn">Via Leon Battista Alberti 3</p></div></div>
@@ -58,6 +58,24 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <div><h3>Sabato e prefestivi</h3><b class="n">18.00</b><p>Il rosario è alle 17.30. All’Assunta e all’Immacolata non c’è la prefestiva</p></div>
 <div><h3>Da martedì a venerdì</h3><b class="n" id="fer">17.30</b><p>Il lunedì non c’è messa</p></div></div>
 <footer><p>Per far celebrare una messa per i tuoi defunti, telefona a Edoardo: <a class="tl" href="tel:+393391328192">339&nbsp;1328192</a>.</p></footer></div></section>
+
+<style>
+#storia{margin-top:56px;border-top:2px solid var(--ink);padding-top:32px}.tst{font-size:clamp(28px,3.4vw,38px)}.lst{font-size:21px}.ampia{display:block;width:100%;height:auto;max-height:640px;object-fit:cover;object-position:50% 0;border-radius:4px;margin-bottom:36px}.dida{font-size:16px;margin:-26px 0 34px!important}.lux img{display:block;width:100%;height:auto;border-radius:4px;margin-top:18px}.lux small{display:block;margin-top:6px}#storia ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:28px 32px}#storia ol b.n{font-size:clamp(40px,4.6vw,56px);display:block;color:light-dark(#97371f,#ffb59e)}#storia li p{margin:.2em 0}
+.loc{margin-top:48px;border-top:2px solid var(--ink);padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px}.loc p:first-child{margin-top:0}
+@media(max-width:640px){.loc{grid-template-columns:minmax(0,1fr)}#storia ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+#parrocchia{background:light-dark(#dcebf4,#1c2748)}#parrocchia dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px)}#parrocchia dl div{border-top:3px solid var(--ink);padding-top:14px}#parrocchia dt{color:var(--soft)}#parrocchia dd{margin:4px 0 0;font:600 clamp(24px,2.7vw,32px)/1.25 Jost,sans-serif}#parrocchia a{color:var(--ink)}
+@media(max-width:700px){#parrocchia dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="parrocchia" class="band"><div class="in"><h2>La Parrocchia</h2><dl>
+<div><dt>Parroco</dt><dd>don Luciano Condina</dd></div>
+<div><dt>Indirizzo</dt><dd>Via Leon Battista Alberti 3<br>13100 Vercelli</dd></div>
+<div><dt>Telefono</dt><dd><a class="tl" href="tel:+390161213375">0161&nbsp;213375</a></dd></div></dl>
+<div id="storia"><h3 class="tst">Storia</h3><p class="lst">Prima il cinema e il campo, poi la chiesa.</p><p style="margin-bottom:34px">Gli edifici si devono a monsignor Picco, che cominciò dai luoghi in cui incontrare i ragazzi.</p>
+<img class="ampia" src="immagini/parrocchia-dall-alto.jpg" width="1800" height="960" loading="lazy" alt="Gli edifici della parrocchia in via Alberti visti dall’alto"><p class="dida">Da sinistra: il Cine Lux, l’oratorio, il campanile e la chiesa.</p>
+<ol><li><b class="n">1951</b><p>Il cinema</p></li><li><b class="n">1952</b><p>Il campo sportivo</p></li><li><b class="n">1958</b><p>L’oratorio</p></li><li><b class="n">1962</b><p>La chiesa, costruita in due anni</p></li><li><b class="n">1994</b><p>San Giuseppe diventa parrocchia, il 17 dicembre</p></li></ol>
+<div class="loc"><h3>Don Luigi Locati</h3><div><p>Tra gli anni Cinquanta e Sessanta guidò l’oratorio e rifondò la Veloces. Partì poi missionario per il Kenya, dove diventò vescovo a Isiolo e fu ucciso il 14 luglio 2005. La cappella feriale oggi porta il suo nome.</p></div></div></div></div></section>
 
 <style>
 #avvisi .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,5vw,72px)}
@@ -203,16 +221,6 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <div><dt>Comunione e unzione dei malati</dt><dd>Se un malato non può uscire di casa, la comunione gliela portiamo noi: telefona a suor Maria Gabriella, <a class="tl" href="tel:+393385406823">338&nbsp;5406823</a>. L’unzione non è solo per chi sta morendo: si può chiedere nella malattia seria, prima di un’operazione importante, nella fragilità dell’età. Per riceverla chiama il parroco: <a class="tl" href="tel:+393472340618">347&nbsp;2340618</a>.</dd></div></dl></div></section>
 
 <style>
-#storia{background:light-dark(#dcebf4,#1c2748)}.ampia{display:block;width:100%;height:auto;max-height:640px;object-fit:cover;object-position:50% 0;border-radius:4px;margin-bottom:36px}.dida{font-size:16px;margin:-26px 0 34px!important}.lux img{display:block;width:100%;height:auto;border-radius:4px;margin-top:18px}.lux small{display:block;margin-top:6px}#storia ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:28px 32px}#storia ol b.n{font-size:clamp(40px,4.6vw,56px);display:block;color:light-dark(#97371f,#ffb59e)}#storia li p{margin:.2em 0}
-.loc{margin-top:48px;border-top:2px solid var(--ink);padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px}.loc p:first-child{margin-top:0}
-@media(max-width:640px){.loc{grid-template-columns:minmax(0,1fr)}#storia ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section id="storia" class="band"><div class="in"><h2>Prima il cinema e il campo, poi la chiesa</h2><p style="margin-bottom:34px">Gli edifici si devono a monsignor Picco, che cominciò dai luoghi in cui incontrare i ragazzi.</p>
-<img class="ampia" src="immagini/parrocchia-dall-alto.jpg" width="1800" height="960" loading="lazy" alt="Gli edifici della parrocchia in via Alberti visti dall’alto"><p class="dida">Da sinistra: il Cine Lux, l’oratorio, il campanile e la chiesa.</p>
-<ol><li><b class="n">1951</b><p>Il cinema</p></li><li><b class="n">1952</b><p>Il campo sportivo</p></li><li><b class="n">1958</b><p>L’oratorio</p></li><li><b class="n">1962</b><p>La chiesa, costruita in due anni</p></li><li><b class="n">1994</b><p>San Giuseppe diventa parrocchia, il 17 dicembre</p></li></ol>
-<div class="loc"><h3>Don Luigi Locati</h3><div><p>Tra gli anni Cinquanta e Sessanta guidò l’oratorio e rifondò la Veloces. Partì poi missionario per il Kenya, dove diventò vescovo a Isiolo e fu ucciso il 14 luglio 2005. La cappella feriale oggi porta il suo nome.</p></div></div></div></section>
-
-<style>
 #veloces{background:linear-gradient(90deg,#1b3a8f 0 calc(max(44.46%,50% - 74px) - 5px),#fff 0 calc(max(44.46%,50% - 74px) + 5px),#b3172b 0);color:#fff;position:relative;overflow:hidden}#veloces .in{position:relative}#veloces a{color:#fff}#veloces .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px clamp(28px,5vw,72px)}
 #veloces .palla{position:absolute;right:-80px;top:-150px;width:320px;opacity:.95}#veloces h2{max-width:calc(100% - 210px)}
 .art{list-style:none;margin:14px 0 0;padding:0}.art a{display:block;padding:14px 0;border-top:1px solid #ffffff77;text-decoration:none}.art a:hover b{text-decoration:underline}.art b{display:block;font:600 21px/1.25 Jost,sans-serif}.art small{display:block;margin-top:2px}
@@ -300,6 +308,7 @@ for(let n=0;n<8;n++){
 // FOTOGALLERY: per ogni sezione, l'elenco delle foto: ['nome-file.jpg','didascalia']. I file stanno nella cartella "immagini".
 const foto={
   orari:[],
+  parrocchia:[['apertura.jpg','La parrocchia vista dall’alto'],['locale-chiesa.jpg','La chiesa e il campanile']],
   avvisi:[],
   oratorio:[],
   'centro-estivo':[],
@@ -328,7 +337,7 @@ for(const k in foto){
   const s=$(k),b=document.createElement('button'),h=s.querySelector('h2,h3').textContent;b.className='fg';b.type='button';
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Fotogallery';
   b.setAttribute('aria-label','Fotogallery: '+h);b.onclick=()=>apri(k,h);
-  if(k==='centro-estivo')s.append(b);else if(k==='veloces')s.querySelector('.g>div').append(b);else{const i=s.querySelector('.in'),f=i.querySelector(':scope>footer');f?f.before(b):i.append(b)}
+  if(k==='centro-estivo'||k==='storia')s.append(b);else if(k==='parrocchia')$('storia').before(b);else if(k==='veloces')s.querySelector('.g>div').append(b);else{const i=s.querySelector('.in'),f=i.querySelector(':scope>footer');f?f.before(b):i.append(b)}
 }
 g.addEventListener('scroll',segna,{passive:true});$('gprima').onclick=()=>vai(-1);$('gdopo').onclick=()=>vai(1);$('gchiudi').onclick=()=>d.close();
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')vai(-1);if(e.key==='ArrowRight')vai(1)});
