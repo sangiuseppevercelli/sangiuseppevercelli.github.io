@@ -39,7 +39,7 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 .next{background:#2a191b;color:#fff;padding:18px 22px;max-width:430px;border-radius:4px}.next p{margin:0}.next strong{display:block;font:600 clamp(26px,3vw,34px)/1.15 Jost,sans-serif;margin:2px 0 4px;color:var(--sun)}
 @media(max-width:640px){header{display:block;min-height:0}header .t{padding:26px 18px 0}header picture{position:relative;display:block}header picture img{height:auto;max-height:480px}header::after{display:none}header picture::before{content:"";position:absolute;inset:0 0 auto;height:70px;background:linear-gradient(#4582ba,#4582ba00);z-index:1}}
 </style>
-<nav aria-label="Sezioni"><a href="#inizio">San Giuseppe</a><a href="#orari">Messe</a><a href="#parrocchia">Parrocchia</a><a href="#avvisi">Avvisi</a><a href="#oratorio">Oratorio</a><a href="#attivita">Attività</a><a href="#ascolto">Ascolto</a><a href="#catechismo">Catechismo</a><a href="#adulti">Catechesi adulti</a><a href="#cinelux">Cine Lux</a><a href="#sacramenti">Sacramenti</a><a href="#veloces">S.G. Veloces</a><a href="#contatti">Contatti</a></nav>
+<nav aria-label="Sezioni"><a href="#inizio">San Giuseppe</a><a href="#orari">Messe</a><a href="#avvisi">Avvisi</a><a href="#parrocchia">Parrocchia</a><a href="#oratorio">Oratorio</a><a href="#attivita">Attività</a><a href="#ascolto">Ascolto</a><a href="#catechismo">Catechismo</a><a href="#adulti">Catechesi adulti</a><a href="#cinelux">Cine Lux</a><a href="#sacramenti">Sacramenti</a><a href="#veloces">S.G. Veloces</a><a href="#contatti">Contatti</a></nav>
 <header id="inizio">
 <div class="t"><h1>Parrocchia San Giuseppe</h1><p>Vercelli, rione Cervetto</p>
 <div class="next"><p id="nl">Messe della domenica</p><strong id="nm">ore 9.00 e 11.00</strong><p id="nn">Via Leon Battista Alberti 3</p></div></div>
@@ -58,6 +58,32 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <div><h3>Sabato e prefestivi</h3><b class="n">18.00</b><p>Il rosario è alle 17.30. All’Assunta e all’Immacolata non c’è la prefestiva</p></div>
 <div><h3>Da martedì a venerdì</h3><b class="n" id="fer">17.30</b><p>Il lunedì non c’è messa</p></div></div>
 <footer><p>Per far celebrare una messa per i tuoi defunti, telefona a Edoardo: <a class="tl" href="tel:+393391328192">339&nbsp;1328192</a>.</p></footer></div></section>
+
+<style>
+#avvisi .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,5vw,72px)}
+.pat{background:var(--sun);color:#2a191b;padding:28px;align-self:start}.pat b.n{display:block;font-size:clamp(76px,11vw,132px);line-height:.9}.pat h3{margin:.5em 0 .3em}
+.fe{margin:16px 0 0;padding:0;list-style:none}.fe li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;border-top:1px solid #2a191b66;padding:11px 0}.fe b{font:600 24px/1.2 Jost,sans-serif}.fe span{grid-column:1/-1}.pat:not([hidden])+.pat{background:light-dark(#dcebf4,#c3d9e8);margin-top:20px}.pat:not([hidden])+.pat b.n{font-size:64px}[hidden]{display:none!important}
+.ev{list-style:none;margin:0;padding:0}.ev li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}.ev b.n{font-size:44px;color:var(--link)}.ev p{margin:.2em 0}
+@media(max-width:640px){#avvisi .g{grid-template-columns:minmax(0,1fr)}.ev li{grid-template-columns:60px minmax(0,1fr)}}
+</style>
+<section id="avvisi" class="band"><div class="in"><h2>Avvisi</h2><div class="g">
+<div style="align-self:start"><div class="pat" data-fino="2027-01-06"><h3 style="margin-top:0;font-size:30px">Messe di fine anno e dell’Epifania</h3><ul class="fe">
+<li data-fino="2026-12-31"><b>Giovedì 31 dicembre</b><b>18.00</b><span>Messa con il canto del Te Deum</span></li>
+<li data-fino="2027-01-01"><b>Venerdì 1 gennaio</b><b>9.00 e 11.00</b></li>
+<li data-fino="2027-01-05"><b>Martedì 5 gennaio</b><b>18.00</b><span>Prefestiva dell’Epifania</span></li>
+<li data-fino="2027-01-06"><b>Mercoledì 6 gennaio</b><b>9.00 e 11.00</b><span>Epifania del Signore</span></li></ul></div>
+<div class="pat"><b class="n">19</b><strong>marzo 2027, venerdì</strong><h3>Festa di San Giuseppe</h3><p>La festa del nostro patrono. Il programma della novena e delle celebrazioni sarà pubblicato qui.</p></div></div>
+<div><div data-fino="2027-05-09"><h3 style="margin-bottom:16px">Prossimo incontro</h3><ul class="ev">
+<li data-da="" data-fino="2027-01-17"><b class="n">17</b><div><h3>Udito parlare di Gesù</h3><p>Domenica 17 gennaio alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
+<li data-da="2027-01-18" data-fino="2027-02-21" hidden><b class="n">21</b><div><h3>La fama di Gesù</h3><p>Domenica 21 febbraio alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
+<li data-da="2027-02-22" data-fino="2027-04-11" hidden><b class="n">11</b><div><h3>Il mantello e la tangibilità</h3><p>Domenica 11 aprile alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
+<li data-da="2027-04-12" data-fino="2027-05-09" hidden><b class="n">9</b><div><h3>La relazione personale e tutta la verità</h3><p>Domenica 9 maggio alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
+</ul></div>
+<div data-fino="2027-01-31"><h3 style="margin:28px 0 16px">Dicembre in parrocchia</h3><ul class="ev">
+<li><b class="n">23</b><div><h3>Cena di Natale</h3><p>In oratorio, per bambini e ragazzi dalla prima elementare alla quinta superiore, con un film natalizio.</p></div></li>
+<li><b class="n">19</b><div><h3>Tombola di comunità</h3><p>Una serata nel salone dell’oratorio insieme agli scout CNGEI di Vercelli.</p></div></li>
+<li><b class="n">13</b><div><h3>Medici e costi</h3><p>Terzo incontro del ciclo “Chi mi ha toccato?”. <a href="https://www.youtube.com/watch?v=PqoXQdk0Uxo">Guarda il video</a></p></div></li></ul></div></div>
+</div></div></section>
 
 <style>
 #storia{margin-top:56px;border-top:2px solid var(--ink);padding-top:32px}.tst{font-size:clamp(28px,3.4vw,38px)}.lst{font-size:21px}.ampia{display:block;width:100%;height:auto;max-height:640px;object-fit:cover;object-position:50% 0;border-radius:4px;margin-bottom:36px}.dida{font-size:16px;margin:-26px 0 34px!important}.lux img{display:block;width:100%;height:auto;border-radius:4px;margin-top:18px}.lux small{display:block;margin-top:6px}#storia ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:28px 32px}#storia ol b.n{font-size:clamp(40px,4.6vw,56px);display:block;color:light-dark(#97371f,#ffb59e)}#storia li p{margin:.2em 0}
@@ -91,32 +117,6 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <li id="spazio-bar"><svg viewBox="0 0 320 220" aria-hidden="true"><path d="M0 0H320V220H0Z" fill="#a8432b"/><path d="M30 40H290V52H30Z" fill="#6b1f14"/><path d="M50 12H66V40H50ZM78 6H92V40H78ZM104 16H122V40H104Z" fill="#f7cf3d"/><path d="M204 10H218V40H204ZM230 16H248V40H230Z" fill="#7fd0f5"/><path d="M0 152H320V168H0Z" fill="#f1eee8"/><path d="M0 168H320V220H0Z" fill="#6b4a3a"/><path d="M116 96H190V122Q190 148 162 148H144Q116 148 116 122Z" fill="#fff"/><path d="M190 104Q216 104 212 122 208 136 188 132" stroke="#fff" stroke-width="8" fill="none"/><ellipse cx="153" cy="97" rx="37" ry="7" fill="#4a2a1c"/><path d="M96 146H210V153H96Z" fill="#d8d2ca"/><path d="M140 84Q130 74 140 64M164 84Q154 74 164 64" stroke="#fff" stroke-width="5" fill="none"/></svg><h4>Il bar</h4><p>Per fermarsi a fare due chiacchiere.</p></li>
 </ul>
 <p style="margin-top:40px;font-size:21px">Vuoi usare i locali per una festa, un incontro o una riunione? Telefona a Flavia: <a class="tl" href="tel:+393287071611">328&nbsp;7071611</a>.</p></div></div></section>
-
-<style>
-#avvisi .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,5vw,72px)}
-.pat{background:var(--sun);color:#2a191b;padding:28px;align-self:start}.pat b.n{display:block;font-size:clamp(76px,11vw,132px);line-height:.9}.pat h3{margin:.5em 0 .3em}
-.fe{margin:16px 0 0;padding:0;list-style:none}.fe li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;border-top:1px solid #2a191b66;padding:11px 0}.fe b{font:600 24px/1.2 Jost,sans-serif}.fe span{grid-column:1/-1}.pat:not([hidden])+.pat{background:light-dark(#dcebf4,#c3d9e8);margin-top:20px}.pat:not([hidden])+.pat b.n{font-size:64px}[hidden]{display:none!important}
-.ev{list-style:none;margin:0;padding:0}.ev li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}.ev b.n{font-size:44px;color:var(--link)}.ev p{margin:.2em 0}
-@media(max-width:640px){#avvisi .g{grid-template-columns:minmax(0,1fr)}.ev li{grid-template-columns:60px minmax(0,1fr)}}
-</style>
-<section id="avvisi" class="band"><div class="in"><h2>Avvisi</h2><div class="g">
-<div style="align-self:start"><div class="pat" data-fino="2027-01-06"><h3 style="margin-top:0;font-size:30px">Messe di fine anno e dell’Epifania</h3><ul class="fe">
-<li data-fino="2026-12-31"><b>Giovedì 31 dicembre</b><b>18.00</b><span>Messa con il canto del Te Deum</span></li>
-<li data-fino="2027-01-01"><b>Venerdì 1 gennaio</b><b>9.00 e 11.00</b></li>
-<li data-fino="2027-01-05"><b>Martedì 5 gennaio</b><b>18.00</b><span>Prefestiva dell’Epifania</span></li>
-<li data-fino="2027-01-06"><b>Mercoledì 6 gennaio</b><b>9.00 e 11.00</b><span>Epifania del Signore</span></li></ul></div>
-<div class="pat"><b class="n">19</b><strong>marzo 2027, venerdì</strong><h3>Festa di San Giuseppe</h3><p>La festa del nostro patrono. Il programma della novena e delle celebrazioni sarà pubblicato qui.</p></div></div>
-<div><div data-fino="2027-05-09"><h3 style="margin-bottom:16px">Prossimo incontro</h3><ul class="ev">
-<li data-da="" data-fino="2027-01-17"><b class="n">17</b><div><h3>Udito parlare di Gesù</h3><p>Domenica 17 gennaio alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
-<li data-da="2027-01-18" data-fino="2027-02-21" hidden><b class="n">21</b><div><h3>La fama di Gesù</h3><p>Domenica 21 febbraio alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
-<li data-da="2027-02-22" data-fino="2027-04-11" hidden><b class="n">11</b><div><h3>Il mantello e la tangibilità</h3><p>Domenica 11 aprile alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
-<li data-da="2027-04-12" data-fino="2027-05-09" hidden><b class="n">9</b><div><h3>La relazione personale e tutta la verità</h3><p>Domenica 9 maggio alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
-</ul></div>
-<div data-fino="2027-01-31"><h3 style="margin:28px 0 16px">Dicembre in parrocchia</h3><ul class="ev">
-<li><b class="n">23</b><div><h3>Cena di Natale</h3><p>In oratorio, per bambini e ragazzi dalla prima elementare alla quinta superiore, con un film natalizio.</p></div></li>
-<li><b class="n">19</b><div><h3>Tombola di comunità</h3><p>Una serata nel salone dell’oratorio insieme agli scout CNGEI di Vercelli.</p></div></li>
-<li><b class="n">13</b><div><h3>Medici e costi</h3><p>Terzo incontro del ciclo “Chi mi ha toccato?”. <a href="https://www.youtube.com/watch?v=PqoXQdk0Uxo">Guarda il video</a></p></div></li></ul></div></div>
-</div></div></section>
 
 <style>
 #oratorio{background:#2f7a46;color:#fff;position:relative;overflow:hidden}#oratorio>svg{position:absolute;inset:0;width:100%;height:100%}#oratorio .in{position:relative}
