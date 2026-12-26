@@ -36,13 +36,13 @@ header picture{position:absolute;inset:0}header picture img{width:100%;height:10
 header::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0f2a4ab8,#0f2a4a66 38%,#0f2a4a00 62%)}
 header .t{position:relative;z-index:1;width:100%;max-width:1330px;margin:0 auto;padding:clamp(26px,3.4vw,48px) max(5vw,18px);align-self:start}
 h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;margin:.5em 0 1.3em}
-.next{background:#2a191b;color:#fff;padding:18px 22px;max-width:430px;border-radius:4px}.next p{margin:0}.next strong{display:block;font:600 clamp(26px,3vw,34px)/1.15 Jost,sans-serif;margin:2px 0 4px;color:var(--sun)}
+.next{background:#2a191b;color:#fff;padding:18px 22px;max-width:430px;border-radius:4px}.next p{margin:0}.next #santo{border-top:1px solid #ffffff44;margin-top:14px;padding-top:12px}#santo b{display:block;font:600 21px/1.25 Jost,sans-serif}.next .let{border-top:1px solid #ffffff44;margin-top:12px;padding-top:10px}.next .let a{font-weight:700}.next #santo a,.next .let a{color:#fff;display:inline-block;padding:4px 0}.next strong{display:block;font:600 clamp(26px,3vw,34px)/1.15 Jost,sans-serif;margin:2px 0 4px;color:var(--sun)}
 @media(max-width:640px){header{display:block;min-height:0}header .t{padding:26px 18px 0}header picture{position:relative;display:block}header picture img{height:auto;max-height:480px}header::after{display:none}header picture::before{content:"";position:absolute;inset:0 0 auto;height:70px;background:linear-gradient(#4582ba,#4582ba00);z-index:1}}
 </style>
 <nav aria-label="Sezioni"><a href="#inizio">San Giuseppe</a><a href="#orari">Sante Messe</a><a href="#avvisi">Avvisi</a><a href="#parrocchia">Parrocchia</a><a href="#sacramenti">Sacramenti</a><a href="#oratorio">Oratorio</a><a href="#attivita">Attività</a><a href="#ascolto">Ascolto</a><a href="#catechismo">Catechismo</a><a href="#adulti">Catechesi adulti</a><a href="#coro">Coro</a><a href="#cinelux">Cinema Lux</a><a href="#veloces">S.G. Veloces</a><a href="#contatti">Contatti</a></nav>
 <header id="inizio">
 <div class="t"><h1>Parrocchia San Giuseppe</h1><p>Vercelli, rione Cervetto</p>
-<div class="next"><p id="nl">Sante Messe della domenica</p><strong id="nm">ore 9.00 e 11.00</strong><p id="nn">Via Leon Battista Alberti 3</p></div></div>
+<div class="next"><p id="nl">Sante Messe della domenica</p><strong id="nm">ore 9.00 e 11.00</strong><p id="nn">Via Leon Battista Alberti 3</p><p id="santo" hidden></p><p class="let"><a id="letture" href="https://www.chiesacattolica.it/liturgia-del-giorno/">Le letture di oggi</a></p></div></div>
 <picture><source media="(max-width:640px)" srcset="immagini/apertura-telefono.jpg"><img src="immagini/apertura.jpg" width="2000" height="1338" alt="La chiesa di San Giuseppe con il campanile in mattoni e l’oratorio, visti dall’alto"></picture>
 </header>
 <main>
@@ -290,6 +290,7 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <dialog id="galleria" aria-labelledby="gtit"><div class="gt"><h2 id="gtit">Fotogallery</h2><button id="gchiudi">Chiudi</button></div><div id="gfoto" tabindex="0"></div><footer><button id="gprima" aria-label="Foto precedente">←</button><span id="gconta"></span><button id="gdopo" aria-label="Foto successiva">→</button></footer></dialog>
 
 
+<script src="santi.js"></script>
 <script>
 {
 // ORARI: 0 = domenica, 1 = lunedì, 6 = sabato. Da martedì a venerdì vale "feriale".
@@ -311,6 +312,14 @@ const p={};for(const x of new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome
 const ora=+p.hour*60+ +p.minute,min=s=>{const[a,b]=s.split('.');return a*60+ +b};
 const giorno=n=>new Date(Date.UTC(+p.year,p.month-1,+p.day+n)),iso=d=>d.toISOString().slice(0,10);
 document.getElementById('fer').textContent=feriale(giorno(0));
+// IL SANTO DI OGGI: i nomi stanno nel file santi.js.
+if(typeof santoDelGiorno==='function'){
+  const oggi=iso(giorno(0)),v=santoDelGiorno(oggi),s=document.getElementById('santo'),x=/^(San|Sant’|Santo|Santa|Santi|Sante|Beato)(?=[ A-ZÀ-Ý])/.exec(v),e=x&&!/^Santa Famiglia/.test(v),b=document.createElement('b'),l=document.createElement('a');
+  b.textContent=v;l.href='https://www.santiebeati.it/'+oggi.slice(5).replace('-','/')+'/index.html';l.textContent=(e?'Leggi la vita su':'I santi di oggi su')+' Santi e Beati';
+  s.append(!e?'Oggi la Chiesa celebra':/^Sant[ie]/.test(x[0])?'I santi di oggi':x[0]==='Santa'||/^Sant’(Angela|Emerenziana|Agnese|Agata|Apollonia|Elisabetta|Elena|Orsola|Adelaide)/.test(v)?'La santa di oggi':'Il santo di oggi',b,l);s.hidden=false;
+}
+// LETTURE DEL GIORNO: pagina della Conferenza episcopale italiana, con la data di oggi.
+document.getElementById('letture').href='https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia='+iso(giorno(0)).replaceAll('-','');
 // Gli avvisi con data-fino spariscono il giorno dopo quella data; con data-da compaiono da quel giorno.
 for(const e of document.querySelectorAll('[data-fino]'))e.hidden=e.dataset.fino<iso(giorno(0))||(e.dataset.da||'')>iso(giorno(0));
 const nome=(d,n)=>n===0?'Oggi':n===1?'Domani':d.toLocaleDateString('it-IT',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase());
