@@ -351,19 +351,41 @@ const foto={
   sacramenti:[],
   storia:[['parrocchia-dall-alto.jpg','Da sinistra: il Cinema Lux, l’oratorio, il campanile e la chiesa'],['apertura.jpg','La parrocchia vista dall’alto']],
   veloces:[
-    ['veloces-allievi-1979-80.jpg','Allievi Regionali, 1979/80'],
-    ['veloces-under-20-1981-82.jpg','Campionato Under 20, 1981/82'],
-    ['veloces-giovanissimi-coppa.jpg','I Giovanissimi che vinsero la Coppa Piemonte-Valle d’Aosta: 1-0 in finale contro il Casale'],
-    ['veloces-coppa.jpg','Con la coppa'],
+    ['veloces-titolo-convivio.jpg','Natale 1975, si ritrovano gli ex calciatori della Veloces: ci sono anche Silvio Piola e Ferraris II'],
     ['veloces-campo-chiesa.jpg','Sul campo, con la chiesa di San Giuseppe sullo sfondo'],
+    ['veloces-cortile.jpg','Una squadra di ragazzi con gli accompagnatori'],
     ['veloces-ragazzi-bn.jpg','Una squadra di ragazzi'],
     ['veloces-squadra-bn.jpg','Una squadra giovanile con gli accompagnatori'],
-    ['veloces-squadra-verde.jpg','Una squadra giovanile'],
+    ['veloces-squadra-bn-2.jpg','Una squadra giovanile'],
+    ['veloces-ragazzi-aperto.jpg','Un gruppo di ragazzi all’aperto'],
+    ['veloces-esordienti-somaglino.jpg','Gli Esordienti che vinsero la Coppa Somaglino: 1-0 in finale contro le Scuole Cristiane'],
+    ['veloces-giovanissimi-coppa.jpg','I Giovanissimi che vinsero la Coppa Piemonte 1976/77: 1-0 in finale contro il Casale'],
+    ['veloces-titolo-coppa-piemonte.jpg','La vittoria della Coppa Piemonte sul giornale'],
+    ['veloces-coppa-piemonte-1977.jpg','Il trofeo della Coppa Piemonte 1976/77, prima classificata nei Giovanissimi'],
+    ['veloces-trofeo-giovanissimi-1977.jpg','Il trofeo del Campionato locale Giovanissimi 1976/77'],
+    ['veloces-coppa.jpg','Con la coppa'],
+    ['veloces-trofeo-1978.jpg','Maggio 1978, la premiazione del primo Trofeo “Alberico”'],
+    ['veloces-esordienti-alberico.jpg','Gli Esordienti che vinsero il Trofeo Lanfranco Alberico'],
+    ['veloces-allievi-1979-80.jpg','Allievi Regionali, 1979/80'],
+    ['veloces-under-20-1981-82.jpg','Campionato Under 20, 1981/82'],
+    ['veloces-ragazzi-rossoblu.jpg','Una squadra giovanile in maglia rossoblù'],
+    ['veloces-squadra-rossoblu.jpg','Rossoblù con gli accompagnatori'],
+    ['veloces-piccoli-rossoblu.jpg','I più piccoli in maglia rossoblù'],
     ['veloces-rosso-blu.jpg','In maglia rossoblù'],
+    ['veloces-squadra-verde.jpg','Una squadra giovanile'],
+    ['veloces-beccari.jpg','Sandro Beccari, portiere cresciuto nelle giovanili della Veloces (La Sesia, 19 dicembre 1986)'],
+    ['veloces-micillo.jpg','Davide Micillo, portiere cresciuto nella Veloces, con la maglia azzurra a Wembley'],
     ['veloces-giocatore.jpg','Un giocatore'],
     ['veloces-uomo-tribuna.jpg','Davanti alla tribuna'],
-    ['veloces-gruppo.jpg','Foto di gruppo'],
-    ['veloces-maglia-us-veloces.jpg','Con la maglia dell’U.S. Veloces Vercelli']],
+    ['veloces-ritratto-2.jpg','Un volto della Veloces'],
+    ['veloces-ritratto-1.jpg','Un volto della Veloces'],
+    ['veloces-gruppo.jpg','Il raduno della vecchia Veloces nell’ottobre 2009: Nino Masuero con un gruppo di ex (foto Cherchi)'],
+    ['veloces-raduno-2009.jpg','Ottobre 2009 (foto Andrea Cherchi)'],
+    ['veloces-veterani.jpg','Gli ex di nuovo in campo con la maglia dell’U.S. Veloces'],
+    ['veloces-maglia-us-veloces.jpg','Con la maglia dell’U.S. Veloces Vercelli'],
+    ['veloces-cena-1.jpg','A cena insieme'],
+    ['veloces-cena-2.jpg','A cena insieme'],
+    ['veloces-stemma.jpg','Lo stemma dell’U.S. Veloces Vercelli']],
   contatti:[['parrocchia-ingresso.jpg','Il cancello dell’oratorio e la porta della chiesa']]
 };
 const $=i=>document.getElementById(i),d=$('galleria'),g=$('gfoto');let n=0;
@@ -372,7 +394,7 @@ const segna=()=>{const p=pos();$('gconta').textContent=n?(p+1)+' di '+n:'';$('gp
 const vai=k=>g.scrollTo({left:(pos()+k)*g.clientWidth,behavior:'smooth'});
 const apri=(k,titolo)=>{
   const l=foto[k];n=l.length;$('gtit').textContent=titolo;g.replaceChildren();
-  for(const[f,t]of l){const x=document.createElement('figure'),i=new Image,c=document.createElement('figcaption');i.src='immagini/'+f;i.alt=t;c.textContent=t;x.append(i,c);g.append(x)}
+  for(const[f,t]of l){const x=document.createElement('figure'),i=new Image,c=document.createElement('figcaption');i.loading='lazy';i.src='immagini/'+f;i.alt=t;c.textContent=t;x.append(i,c);g.append(x)}
   if(!n){const p=document.createElement('p');p.className='vuota';p.textContent='Le prime foto arriveranno presto.';g.append(p)}
   d.querySelector('footer').hidden=n<2;d.showModal();g.scrollLeft=0;segna();
 };
