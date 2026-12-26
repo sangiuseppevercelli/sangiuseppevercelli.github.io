@@ -98,10 +98,20 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 #parrocchia{background:light-dark(#dcebf4,#1c2748)}#parrocchia dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px)}#parrocchia dl div{border-top:3px solid var(--ink);padding-top:14px}#parrocchia dt{color:var(--soft)}#parrocchia dd{margin:4px 0 0;font:600 clamp(24px,2.7vw,32px)/1.25 Jost,sans-serif}#parrocchia a{color:var(--ink)}
 @media(max-width:700px){#parrocchia dl{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+#organigramma{margin-top:56px;border-top:2px solid var(--ink);padding-top:32px}.capo{width:min(100%,340px);margin:26px auto 0;padding:18px 20px;text-align:center;background:var(--ink);color:var(--bg);border-radius:4px}.capo span,.rami span{display:block}.capo b{font:600 27px/1.2 Jost,sans-serif}.filo{width:2px;height:34px;background:var(--ink);margin:0 auto}.rami{list-style:none;margin:0;padding:24px 0 0;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:18px}.rami li{flex:0 1 calc((100% - 36px)/3);min-width:250px;background:var(--bg);border-radius:4px;padding:16px 20px;text-align:center}.rami span{color:var(--soft)}.rami b{font:600 23px/1.25 Jost,sans-serif}
+@media(max-width:640px){.rami li{flex-basis:100%}}
+</style>
 <section id="parrocchia" class="band"><div class="in"><h2>La Parrocchia</h2><dl>
 <div><dt>Parroco</dt><dd>don Luciano Condina</dd></div>
 <div><dt>Indirizzo</dt><dd>Via Leon Battista Alberti 3<br>13100 Vercelli</dd></div>
 <div><dt>Telefono</dt><dd><a class="tl" href="tel:+390161213375">0161&nbsp;213375</a></dd></div></dl>
+<div id="organigramma"><h3 class="tst">Organigramma</h3><div class="capo"><span>Parroco</span><b>don Luciano Condina</b></div><div class="filo"></div><ul class="rami">
+<li><span>Comunione ai malati</span><b>suor Maria Gabriella</b></li>
+<li><span>Preparazione al battesimo</span><b>Gabriele e Cristina</b></li>
+<li><span>Sante Messe per i defunti</span><b>Edoardo</b></li>
+<li><span>Locali per feste e riunioni</span><b>Flavia</b></li>
+<li><span>S.G. Veloces</span><b>Tony Negro, presidente</b></li></ul></div>
 <div id="storia"><h3 class="tst">Storia</h3><p class="lst">Prima il cinema e il campo, poi la chiesa.</p><p style="margin-bottom:34px">Gli edifici si devono a monsignor Picco, che cominciò dai luoghi in cui incontrare i ragazzi.</p>
 <img class="ampia" src="immagini/parrocchia-dall-alto.jpg" width="1800" height="960" loading="lazy" alt="Gli edifici della parrocchia in via Alberti visti dall’alto"><p class="dida">Da sinistra: il Cinema Lux, l’oratorio, il campanile e la chiesa.</p>
 <ol><li><b class="n">1951</b><p>Il cinema</p></li><li><b class="n">1952</b><p>Il campo sportivo</p></li><li><b class="n">1958</b><p>L’oratorio</p></li><li><b class="n">1962</b><p>La chiesa, costruita in due anni</p></li><li><b class="n">1994</b><p>San Giuseppe diventa parrocchia, il 17 dicembre</p></li></ol>
@@ -344,7 +354,7 @@ for(const k in foto){
   const s=$(k),b=document.createElement('button'),h=s.querySelector('h2,h3').textContent;b.className='fg';b.type='button';
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Fotogallery';
   b.setAttribute('aria-label','Fotogallery: '+h);b.onclick=()=>apri(k,h);
-  if(k==='centro-estivo'||k==='storia'||k==='spazi')s.append(b);else if(k==='parrocchia')$('storia').before(b);else if(k==='veloces')s.querySelector('.g>div').append(b);else{const i=s.querySelector('.in'),f=i.querySelector(':scope>footer');f?f.before(b):i.append(b)}
+  if(k==='centro-estivo'||k==='storia'||k==='spazi')s.append(b);else if(k==='parrocchia')$('organigramma').before(b);else if(k==='veloces')s.querySelector('.g>div').append(b);else{const i=s.querySelector('.in'),f=i.querySelector(':scope>footer');f?f.before(b):i.append(b)}
 }
 g.addEventListener('scroll',segna,{passive:true});$('gprima').onclick=()=>vai(-1);$('gdopo').onclick=()=>vai(1);$('gchiudi').onclick=()=>d.close();
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')vai(-1);if(e.key==='ArrowRight')vai(1)});
