@@ -29,7 +29,7 @@ h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:.6em}h3{font-size:24px}p{margi
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw - 12px,6px);border-bottom:1px solid var(--line);scrollbar-width:none}
-nav a{flex:none;min-height:52px;display:flex;align-items:center;padding:0 8px;color:var(--ink);text-decoration:none;font-size:16px}nav a:hover{text-decoration:underline}
+nav a{flex:none;min-height:52px;display:flex;align-items:center;padding:0 6px;color:var(--ink);text-decoration:none;font-size:16px}nav a:hover{text-decoration:underline}
 nav a:first-child{font:600 19px Jost,sans-serif;margin-right:auto}
 header{position:relative;background:#4582ba;color:#fff;overflow:hidden;display:grid;min-height:min(56vw,760px)}
 header picture{position:absolute;inset:0}header picture img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
@@ -39,7 +39,7 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 .next{background:#2a191b;color:#fff;padding:18px 22px;max-width:430px;border-radius:4px}.next p{margin:0}.next strong{display:block;font:600 clamp(26px,3vw,34px)/1.15 Jost,sans-serif;margin:2px 0 4px;color:var(--sun)}
 @media(max-width:640px){header{display:block;min-height:0}header .t{padding:26px 18px 0}header picture{position:relative;display:block}header picture img{height:auto;max-height:480px}header::after{display:none}header picture::before{content:"";position:absolute;inset:0 0 auto;height:70px;background:linear-gradient(#4582ba,#4582ba00);z-index:1}}
 </style>
-<nav aria-label="Sezioni"><a href="#inizio">San Giuseppe</a><a href="#orari">Messe</a><a href="#avvisi">Avvisi</a><a href="#oratorio">Oratorio</a><a href="#veloces">S.G. Veloces</a><a href="#spazi">Locali</a><a href="#ascolto">Ascolto</a><a href="#catechismo">Catechismo</a><a href="#adulti">Catechesi adulti</a><a href="#cinelux">Cine Lux</a><a href="#sacramenti">Sacramenti</a><a href="#storia">Storia</a><a href="#contatti">Contatti</a></nav>
+<nav aria-label="Sezioni"><a href="#inizio">San Giuseppe</a><a href="#orari">Messe</a><a href="#avvisi">Avvisi</a><a href="#oratorio">Oratorio</a><a href="#attivita">Attività</a><a href="#veloces">S.G. Veloces</a><a href="#spazi">Locali</a><a href="#ascolto">Ascolto</a><a href="#catechismo">Catechismo</a><a href="#adulti">Catechesi adulti</a><a href="#cinelux">Cine Lux</a><a href="#sacramenti">Sacramenti</a><a href="#storia">Storia</a><a href="#contatti">Contatti</a></nav>
 <header id="inizio">
 <div class="t"><h1>Parrocchia San Giuseppe</h1><p>Vercelli, rione Cervetto</p>
 <div class="next"><p id="nl">Messe della domenica</p><strong id="nm">ore 9.00 e 11.00</strong><p id="nn">Via Leon Battista Alberti 3</p></div></div>
@@ -92,11 +92,19 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <section id="oratorio" class="band"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0H200V700H0ZM400 0H600V700H400ZM800 0H1000V700H800Z" fill="#2a7040"/><g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5"><path d="M600 0V700M0 170H170V530H0M1200 170H1030V530H1200"/><circle cx="600" cy="350" r="130"/></g></svg>
 <div class="in"><h2>L’oratorio è la nostra casa</h2><p class="lead">Al Sangiu si gioca, si studia, si prega e si cucina insieme. La porta è aperta ai ragazzi del quartiere, di ogni provenienza.</p>
 <div class="g"><div><h3>Centro estivo</h3><p>Settimane di giochi, attività e preghiera, con la festa finale di luglio.</p></div>
-<div><h3>Doposcuola</h3><p>Un aiuto con i compiti e un posto dove stare insieme.</p></div>
 <div><h3>Il Sangiu</h3><p>Il giornale di carta ideato e scritto dai ragazzi dell’oratorio.</p></div>
-<div><h3>Oratorio in pentola</h3><p>Serate a tavola: ogni volta una cucina diversa, preparata da chi la conosce.</p></div>
-<div><h3>Italiano e cucito</h3><p>Lezioni di italiano per chi è arrivato da poco e un corso di cucito.</p></div></div>
+<div><h3>Oratorio in pentola</h3><p>Serate a tavola: ogni volta una cucina diversa, preparata da chi la conosce.</p></div></div>
 <a class="btn" href="https://www.instagram.com/oratoriosangiuseppe_vc/">Segui l’oratorio su Instagram</a></div></section>
+
+<style>
+#attivita{background:var(--sun);color:#2a191b}#attivita a{color:#2a191b}#attivita ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}#attivita svg{display:block;width:100%;border-radius:4px}#attivita h3{margin:16px 0 .3em}#attivita p{margin:0}
+@media(max-width:700px){#attivita ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="attivita" class="band"><div class="in"><h2>Altre attività</h2><ul>
+<li><svg viewBox="0 0 320 200" aria-hidden="true"><path d="M0 0H320V200H0Z" fill="#fff"/><path d="M0 156H320V200H0Z" fill="#a8432b"/><path d="M70 60Q115 44 160 62 205 44 250 60V146Q205 130 160 148 115 130 70 146Z" fill="#24406e"/><path d="M78 56Q118 40 160 58V140Q118 122 78 138Z" fill="#eef4f8"/><path d="M242 56Q202 40 160 58V140Q202 122 242 138Z" fill="#dce8f0"/><path d="M92 74Q120 66 146 76M92 92Q120 84 146 94M92 110Q120 102 146 112" stroke="#8c979d" stroke-width="5" fill="none"/><path d="M178 112 200 78 222 106Z" fill="#f7cf3d"/><path d="M262 40 282 48 252 124 238 132 236 116Z" fill="#c23b2e"/><path d="M236 116 252 124 238 132Z" fill="#f4dcb8"/><path d="M30 156V112H58V156Z" fill="#2f7a46"/><path d="M37 112 32 78H40L44 112ZM48 112 54 72 62 74 54 112Z" fill="#f7cf3d"/></svg><h3>Doposcuola</h3><p>Un aiuto con i compiti e un posto dove stare insieme.</p></li>
+<li><svg viewBox="0 0 320 200" aria-hidden="true"><path d="M0 0H320V200H0Z" fill="#fff"/><path d="M0 156H320V200H0Z" fill="#a8432b"/><path d="M0 142H200V172Q170 162 140 176T70 172 0 178Z" fill="#8fc4e6"/><path d="M66 128H262V156H66Z" fill="#24406e"/><path d="M222 66H254V130H222Z" fill="#24406e"/><path d="M92 46H254V80H126V106H92Z" fill="#24406e"/><path d="M104 106H114V142H104Z" fill="#8c979d"/><path d="M96 138H124V144H96Z" fill="#8c979d"/><circle cx="264" cy="70" r="20" fill="#f7cf3d"/><circle cx="264" cy="70" r="7" fill="#24406e"/><path d="M172 24H204V46H172Z" fill="#c23b2e"/><path d="M168 20H208V27H168ZM168 42H208V48H168Z" fill="#f4dcb8"/><path d="M172 34Q130 16 109 60V136" stroke="#c23b2e" stroke-width="3" fill="none"/><circle cx="34" cy="126" r="11" fill="#2f7a46"/><circle cx="30" cy="123" r="2" fill="#fff"/><circle cx="38" cy="129" r="2" fill="#fff"/></svg><h3>Corso di cucito</h3><p>Per imparare a cucire, in compagnia.</p></li>
+<li><svg viewBox="0 0 320 200" aria-hidden="true"><path d="M0 0H320V200H0Z" fill="#fff"/><path d="M0 156H320V200H0Z" fill="#a8432b"/><path d="M28 26H172Q184 26 184 38V92Q184 104 172 104H92L62 130V104H28Q16 104 16 92V38Q16 26 28 26Z" fill="#2f7a46"/><path d="M196 56H292Q304 56 304 68V114Q304 126 292 126H278V150L250 126H196Q184 126 184 114V68Q184 56 196 56Z" fill="#c23b2e"/><g font-family="Jost,Futura,sans-serif" font-weight="600" fill="#fff" text-anchor="middle"><text x="100" y="79" font-size="42">Ciao!</text><text x="244" y="99" font-size="22">Come va?</text></g></svg><h3>Corso di italiano</h3><p>Lezioni di italiano per chi è arrivato da poco nel nostro Paese.</p></li></ul>
+<p style="margin-top:36px;font-size:21px">Per giorni, orari e iscrizioni chiama la parrocchia: <a class="tl" href="tel:+390161213375">0161&nbsp;213375</a>.</p></div></section>
 
 <style>
 #veloces{background:linear-gradient(90deg,#1b3a8f 0 calc(max(44.46%,50% - 74px) - 5px),#fff 0 calc(max(44.46%,50% - 74px) + 5px),#b3172b 0);color:#fff;position:relative;overflow:hidden}#veloces .in{position:relative}#veloces a{color:#fff}#veloces .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px clamp(28px,5vw,72px)}
@@ -208,7 +216,7 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <div><dt>Da adulti</dt><dd>Se non hai ricevuto il battesimo o la cresima, puoi chiederli a qualunque età. Si comincia con un incontro.</dd></div>
 <div><dt>Matrimonio</dt><dd>Contatta la parrocchia prima di fissare tutto il resto: ci sono il percorso per fidanzati e i documenti da preparare.</dd></div>
 <div><dt>Confessione</dt><dd>Telefona per concordare un momento. Non serve preparare un discorso.</dd></div>
-<div><dt>Comunione e unzione dei malati</dt><dd>Se un malato non può uscire di casa, la comunione gliela portiamo noi: telefona al <a class="tl" href="tel:+393472340618">347&nbsp;2340618</a>. L’unzione non è solo per chi sta morendo: si può chiedere nella malattia seria, prima di un’operazione importante, nella fragilità dell’età.</dd></div></dl></div></section>
+<div><dt>Comunione e unzione dei malati</dt><dd>Se un malato non può uscire di casa, la comunione gliela portiamo noi: telefona a suor Maria Gabriella, <a class="tl" href="tel:+393385406823">338&nbsp;5406823</a>. L’unzione non è solo per chi sta morendo: si può chiedere nella malattia seria, prima di un’operazione importante, nella fragilità dell’età. Per riceverla chiama il parroco: <a class="tl" href="tel:+393472340618">347&nbsp;2340618</a>.</dd></div></dl></div></section>
 
 <style>
 #storia{background:light-dark(#dcebf4,#1c2748)}.ampia{display:block;width:100%;height:auto;max-height:640px;object-fit:cover;object-position:50% 0;border-radius:4px;margin-bottom:36px}.dida{font-size:16px;margin:-26px 0 34px!important}.lux img{display:block;width:100%;height:auto;border-radius:4px;margin-top:18px}.lux small{display:block;margin-top:6px}#storia ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:28px 32px}#storia ol b.n{font-size:clamp(40px,4.6vw,56px);display:block;color:light-dark(#97371f,#ffb59e)}#storia li p{margin:.2em 0}
@@ -230,7 +238,8 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <div><p class="big">Via Leon Battista Alberti 3<br>13100 Vercelli</p><p class="big"><a href="tel:+390161213375">0161 213375</a></p><p><a href="mailto:sangiuseppe.vercelli@gmail.com" style="overflow-wrap:anywhere">sangiuseppe.vercelli@gmail.com</a></p><p>Parroco: don Luciano Condina</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Chiesa+di+San+Giuseppe+Via+Leon+Battista+Alberti+3+Vercelli">Apri la mappa</a></div>
 <ul class="soc"><li><a href="https://www.youtube.com/@SanGiuseppeVercelli">YouTube<small>Parrocchia</small></a></li><li><a href="https://www.facebook.com/profile.php?id=61555849048904&amp;locale=it_IT">Facebook<small>Oratorio</small></a></li><li><a href="https://www.instagram.com/oratoriosangiuseppe_vc/">Instagram<small>Oratorio</small></a></li><li><a href="https://www.tiktok.com/@oratorio_san_giuseppe_vc?lang=it-IT">TikTok<small>Oratorio</small></a></li><li><a href="https://www.arcidiocesi.vc.it/">Arcidiocesi di Vercelli<small>Sito diocesano</small></a></li></ul></div>
 <h3 style="margin-top:48px;font-size:30px">Chi chiamare</h3><ul class="chi">
-<li><a class="tl" href="tel:+393472340618">347&nbsp;2340618</a><span>Battesimi, comunione ai malati, colloqui con il parroco</span></li>
+<li><a class="tl" href="tel:+393472340618">347&nbsp;2340618</a><span>Battesimi, colloqui con il parroco</span></li>
+<li><a class="tl" href="tel:+393385406823">338&nbsp;5406823</a><span>Suor Maria Gabriella: comunione ai malati</span></li>
 <li><a class="tl" href="tel:+393391328192">339&nbsp;1328192</a><span>Edoardo: messe per i defunti</span></li>
 <li><a class="tl" href="tel:+393287071611">328&nbsp;7071611</a><span>Flavia: locali per feste, incontri e riunioni</span></li>
 <li><a class="tl" href="tel:+393333234921">333&nbsp;3234921</a><span>S.G. Veloces: Tony Negro, presidente</span></li>
