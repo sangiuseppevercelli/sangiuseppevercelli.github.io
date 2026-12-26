@@ -29,7 +29,7 @@ h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:.6em}h3{font-size:24px}p{margi
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw - 12px,6px);border-bottom:1px solid var(--line);scrollbar-width:none}
-nav a{flex:none;min-height:52px;display:flex;align-items:center;padding:0 12px;color:var(--ink);text-decoration:none;font-size:17px}nav a:hover{text-decoration:underline}
+nav a{flex:none;min-height:52px;display:flex;align-items:center;padding:0 9px;color:var(--ink);text-decoration:none;font-size:17px}nav a:hover{text-decoration:underline}
 nav a:first-child{font:600 19px Jost,sans-serif;margin-right:auto}
 header{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 78%);overflow:hidden}
 header .alps{position:absolute;inset:auto 0 0;width:100%;height:62%}
@@ -40,7 +40,7 @@ h1{font-size:clamp(38px,5.6vw,68px)}header .t>p{font-size:21px;margin:.6em 0 1.4
 .church{display:block;width:100%;max-height:660px;overflow:visible}
 @media(max-width:640px){header .in{grid-template-columns:minmax(0,1fr);gap:0}header .t{padding:28px 0 6px}.church{max-height:430px}header .alps{height:40%}}
 </style>
-<nav aria-label="Sezioni"><a href="#inizio">San Giuseppe</a><a href="#orari">Messe</a><a href="#avvisi">Avvisi</a><a href="#oratorio">Oratorio</a><a href="#veloces">Veloces</a><a href="#spazi">Locali</a><a href="#incontri">Incontri</a><a href="#cinelux">Cine Lux</a><a href="#sacramenti">Sacramenti</a><a href="#storia">Storia</a><a href="#contatti">Contatti</a></nav>
+<nav aria-label="Sezioni"><a href="#inizio">San Giuseppe</a><a href="#orari">Messe</a><a href="#avvisi">Avvisi</a><a href="#oratorio">Oratorio</a><a href="#veloces">Veloces</a><a href="#spazi">Locali</a><a href="#ascolto">Centro di Ascolto</a><a href="#incontri">Incontri</a><a href="#cinelux">Cine Lux</a><a href="#sacramenti">Sacramenti</a><a href="#storia">Storia</a><a href="#contatti">Contatti</a></nav>
 <header id="inizio">
 <svg class="alps" viewBox="0 0 1400 400" preserveAspectRatio="none" aria-hidden="true">
 <path d="M0 190 90 150 170 168 270 96 330 118 400 52 450 70 500 30 560 74 620 58 700 120 800 104 900 160 1020 138 1140 178 1260 150 1400 186V400H0Z" fill="light-dark(#b3cfe0,#2e3560)"/>
@@ -131,7 +131,7 @@ h1{font-size:clamp(38px,5.6vw,68px)}header .t>p{font-size:21px;margin:.6em 0 1.4
 <div><h3>Doposcuola</h3><p>Un aiuto con i compiti e un posto dove stare insieme.</p></div>
 <div><h3>Il Sangiu</h3><p>Il giornale di carta ideato e scritto dai ragazzi dell’oratorio.</p></div>
 <div><h3>Oratorio in pentola</h3><p>Serate a tavola: ogni volta una cucina diversa, preparata da chi la conosce.</p></div>
-<div><h3>Italiano, cucito, ascolto</h3><p>Lezioni di italiano per chi è arrivato da poco, corso di cucito e centro d’ascolto Caritas.</p></div></div>
+<div><h3>Italiano e cucito</h3><p>Lezioni di italiano per chi è arrivato da poco e un corso di cucito.</p></div></div>
 <a class="btn" href="https://www.instagram.com/oratoriosangiuseppe_vc/">Segui l’oratorio su Instagram</a></div></section>
 
 <style>
@@ -169,6 +169,18 @@ h1{font-size:clamp(38px,5.6vw,68px)}header .t>p{font-size:21px;margin:.6em 0 1.4
 <li id="spazio-bar"><svg viewBox="0 0 320 220" aria-hidden="true"><path d="M0 0H320V220H0Z" fill="#a8432b"/><path d="M30 40H290V52H30Z" fill="#6b1f14"/><path d="M50 12H66V40H50ZM78 6H92V40H78ZM104 16H122V40H104Z" fill="#f7cf3d"/><path d="M204 10H218V40H204ZM230 16H248V40H230Z" fill="#7fd0f5"/><path d="M0 152H320V168H0Z" fill="#f1eee8"/><path d="M0 168H320V220H0Z" fill="#6b4a3a"/><path d="M116 96H190V122Q190 148 162 148H144Q116 148 116 122Z" fill="#fff"/><path d="M190 104Q216 104 212 122 208 136 188 132" stroke="#fff" stroke-width="8" fill="none"/><ellipse cx="153" cy="97" rx="37" ry="7" fill="#4a2a1c"/><path d="M96 146H210V153H96Z" fill="#d8d2ca"/><path d="M140 84Q130 74 140 64M164 84Q154 74 164 64" stroke="#fff" stroke-width="5" fill="none"/></svg><h3>Il bar</h3><p>Per fermarsi a fare due chiacchiere.</p></li>
 </ul>
 <p style="margin-top:40px;font-size:21px">Vuoi usare i locali per una festa, un incontro o una riunione? Telefona a Flavia: <a class="tl" href="tel:+393287071611">328&nbsp;7071611</a>.</p></div></section>
+
+<style>
+#ascolto{background:var(--brick);color:#fff}#ascolto a{color:#fff}#ascolto .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px clamp(28px,5vw,72px);align-items:start}#ascolto svg{display:block;width:100%;border-radius:4px}#ascolto .lead{font-size:21px;margin-top:0}
+.num{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px 32px}.num>div{border-top:3px solid var(--sun);padding-top:14px}.num h3{margin-bottom:8px}.num p{margin:.2em 0;font-size:17px}.num .tl{font:600 27px/1.4 Jost,sans-serif}
+@media(max-width:640px){#ascolto .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="ascolto" class="band"><div class="in"><h2>Centro di Ascolto</h2><div class="g">
+<svg viewBox="0 0 480 360" role="img" aria-label="Disegno di due persone che parlano sedute a un tavolo, accanto a una porta aperta"><path d="M0 0H480V360H0Z" fill="#f4dcb8"/><path d="M0 290H480V360H0Z" fill="#c98f63"/><path d="M36 60H156V290H36Z" fill="#fff6d8"/><path d="M36 60H156V50H26V290H36Z" fill="#6b4a3a"/><path d="M156 50 196 72V318L156 290Z" fill="#8a5a3c"/><circle cx="186" cy="196" r="5" fill="#f7cf3d"/><path d="M36 290H156L208 360H0Z" fill="#fff6d8" opacity=".55"/><path d="M300 40H420V130H300Z" fill="#fff"/><path d="M308 48H412V122H308Z" fill="#8fc4e6"/><path d="M360 48V122" stroke="#fff" stroke-width="6"/><circle cx="246" cy="166" r="24" fill="#5b3a2c"/><path d="M212 290V238Q212 196 248 196 282 196 284 238L290 290Z" fill="#24406e"/><path d="M262 222Q284 246 312 242" stroke="#24406e" stroke-width="17" stroke-linecap="round" fill="none"/><circle cx="424" cy="166" r="24" fill="#e9b48c"/><path d="M400 162Q402 138 426 138 450 140 448 170 438 152 400 162Z" fill="#e8e4e0"/><path d="M382 290 388 238Q390 196 424 196 458 196 458 238V290Z" fill="#2f7a46"/><path d="M408 222Q388 246 358 242" stroke="#2f7a46" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M270 248H402V262H270Z" fill="#6b4a3a"/><path d="M284 262V330M388 262V330" stroke="#6b4a3a" stroke-width="10"/><path d="M322 228H346V248H322Z" fill="#fff"/><path d="M346 232Q358 234 346 243" stroke="#fff" stroke-width="4" fill="none"/></svg>
+<div><p class="lead">Se attraversi un momento difficile, qui trovi qualcuno che ti ascolta.</p><p>Il Centro di Ascolto è la realtà della parrocchia che offre gli aiuti della Caritas. I volontari ti accolgono, capiscono con te di che cosa hai bisogno e ti accompagnano a cercare una soluzione.</p>
+<div class="num"><div><h3>In parrocchia</h3><p>Via Leon Battista Alberti 3</p><a class="tl" href="tel:+390161213375">0161&nbsp;213375</a></div>
+<div><h3>Caritas Eusebiana</h3><p>Via Feliciano di Gattinara 10, Vercelli</p><a class="tl" href="tel:+390161213373">0161&nbsp;213373</a><p>WhatsApp: <a class="tl" style="font:inherit" href="https://wa.me/393518433143">351&nbsp;8433143</a></p><p><a href="https://www.caritaseusebiana.it/ascolto/">Il sito della Caritas</a></p></div></div></div>
+</div></div></section>
 
 <style>
 #incontri .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,72px)}.vid{list-style:none;padding:0;margin:18px 0 0}.vid a{display:flex;align-items:center;gap:16px;min-height:62px;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.vid a:hover span{text-decoration:underline}
