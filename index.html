@@ -29,7 +29,7 @@ h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:.6em}h3{font-size:24px}p{margi
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw - 12px,6px);border-bottom:1px solid var(--line);scrollbar-width:none}
-nav a{flex:none;min-height:52px;display:flex;align-items:center;padding:0 9px;color:var(--ink);text-decoration:none;font-size:17px}nav a:hover{text-decoration:underline}
+nav a{flex:none;min-height:52px;display:flex;align-items:center;padding:0 8px;color:var(--ink);text-decoration:none;font-size:16px}nav a:hover{text-decoration:underline}
 nav a:first-child{font:600 19px Jost,sans-serif;margin-right:auto}
 header{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 78%);overflow:hidden}
 header .alps{position:absolute;inset:auto 0 0;width:100%;height:62%}
@@ -40,7 +40,7 @@ h1{font-size:clamp(38px,5.6vw,68px)}header .t>p{font-size:21px;margin:.6em 0 1.4
 .church{display:block;width:100%;max-height:660px;overflow:visible}
 @media(max-width:640px){header .in{grid-template-columns:minmax(0,1fr);gap:0}header .t{padding:28px 0 6px}.church{max-height:430px}header .alps{height:40%}}
 </style>
-<nav aria-label="Sezioni"><a href="#inizio">San Giuseppe</a><a href="#orari">Messe</a><a href="#avvisi">Avvisi</a><a href="#oratorio">Oratorio</a><a href="#veloces">Veloces</a><a href="#spazi">Locali</a><a href="#ascolto">Centro di Ascolto</a><a href="#incontri">Incontri</a><a href="#cinelux">Cine Lux</a><a href="#sacramenti">Sacramenti</a><a href="#storia">Storia</a><a href="#contatti">Contatti</a></nav>
+<nav aria-label="Sezioni"><a href="#inizio">San Giuseppe</a><a href="#orari">Messe</a><a href="#avvisi">Avvisi</a><a href="#oratorio">Oratorio</a><a href="#veloces">Veloces</a><a href="#spazi">Locali</a><a href="#ascolto">Ascolto</a><a href="#catechismo">Catechismo</a><a href="#adulti">Catechesi adulti</a><a href="#cinelux">Cine Lux</a><a href="#sacramenti">Sacramenti</a><a href="#storia">Storia</a><a href="#contatti">Contatti</a></nav>
 <header id="inizio">
 <svg class="alps" viewBox="0 0 1400 400" preserveAspectRatio="none" aria-hidden="true">
 <path d="M0 190 90 150 170 168 270 96 330 118 400 52 450 70 500 30 560 74 620 58 700 120 800 104 900 160 1020 138 1140 178 1260 150 1400 186V400H0Z" fill="light-dark(#b3cfe0,#2e3560)"/>
@@ -183,11 +183,20 @@ h1{font-size:clamp(38px,5.6vw,68px)}header .t>p{font-size:21px;margin:.6em 0 1.4
 </div></div></section>
 
 <style>
-#incontri .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,72px)}.vid{list-style:none;padding:0;margin:18px 0 0}.vid a{display:flex;align-items:center;gap:16px;min-height:62px;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.vid a:hover span{text-decoration:underline}
-.vid span{flex:1}.vid small{color:var(--soft);white-space:nowrap}.vid a::before{content:"";flex:none;width:40px;height:40px;background:var(--brick);clip-path:polygon(18% 6%,94% 50%,18% 94%)}
-@media(max-width:640px){#incontri .g{grid-template-columns:minmax(0,1fr)}}
+#catechismo{background:#24406e;color:#fff}#catechismo a{color:#fff}#catechismo .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px clamp(28px,5vw,72px);align-items:center}#catechismo svg{display:block;width:100%}#catechismo .lead{font-size:21px;margin-top:0}#catechismo .tl{font:600 34px/1.4 Jost,sans-serif}
+@media(max-width:640px){#catechismo .g{grid-template-columns:minmax(0,1fr)}#catechismo svg{order:-1}}
 </style>
-<section id="incontri" class="band"><div class="in"><h2>Incontri e catechesi, anche in video</h2><div class="g">
+<section id="catechismo" class="band"><div class="in"><h2>Catechismo</h2><div class="g">
+<div><p class="lead">Il cammino dei bambini e dei ragazzi verso la prima comunione e la cresima.</p><p>La domenica ci ritroviamo tutti alla messa delle 11, con le famiglie e i bambini del catechismo.</p><p style="margin-top:22px">Per gruppi, giorni e iscrizioni chiedi in parrocchia:</p><a class="tl" href="tel:+390161213375">0161&nbsp;213375</a></div>
+<svg viewBox="0 0 480 300" role="img" aria-label="Disegno di tre bambini dietro un grande libro aperto, con una colomba e una stella"><g><circle cx="120" cy="104" r="32" fill="#e9b48c"/><path d="M88 100Q86 64 120 66 156 64 152 102 138 84 88 100Z" fill="#5b3a2c"/><path d="M66 230Q66 142 120 142T174 230Z" fill="#c23b2e"/></g><g><circle cx="240" cy="88" r="32" fill="#6b4432"/><path d="M206 92Q202 50 240 50T274 92Q262 70 240 70T206 92Z" fill="#241a1a"/><path d="M184 230Q184 126 240 126T296 230Z" fill="#f7cf3d"/></g><g><circle cx="360" cy="104" r="32" fill="#f1c7a4"/><path d="M326 132Q316 62 360 64T394 132Q392 96 376 88 352 100 334 96Z" fill="#c98f3c"/><path d="M306 230Q306 142 360 142T414 230Z" fill="#5fae78"/></g><g fill="#24406e"><circle cx="110" cy="106" r="3.5"/><circle cx="131" cy="106" r="3.5"/><circle cx="350" cy="106" r="3.5"/><circle cx="371" cy="106" r="3.5"/></g><g fill="#fff"><circle cx="229" cy="90" r="3.5"/><circle cx="250" cy="90" r="3.5"/></g><path d="M112 118Q120 126 129 118M352 118Q360 126 369 118" stroke="#24406e" stroke-width="3" fill="none"/><path d="M231 102Q240 110 249 102" stroke="#fff" stroke-width="3" fill="none"/><path d="M28 190Q140 158 240 198 340 158 452 190V286Q340 254 240 292 140 254 28 286Z" fill="#a8432b"/><path d="M40 184Q144 154 240 192V280Q144 244 40 274Z" fill="#fff"/><path d="M440 184Q336 154 240 192V280Q336 244 440 274Z" fill="#f1eee8"/><path d="M76 226Q104 196 140 218L158 204V244L140 230Q104 250 76 226Z" fill="#3f8bb5"/><circle cx="96" cy="222" r="3.5" fill="#fff"/><path d="M300 256Q300 200 346 200T392 246" fill="none" stroke="#c23b2e" stroke-width="9"/><path d="M314 254Q314 214 346 214T378 248" fill="none" stroke="#f7cf3d" stroke-width="9"/><path d="M328 252Q328 228 346 228T364 250" fill="none" stroke="#5fae78" stroke-width="9"/><path d="M432 30 438 46 455 47 442 58 446 75 432 66 418 75 422 58 409 47 426 46Z" fill="#f7cf3d"/><path d="M28 46Q46 34 58 50 62 26 90 22 86 46 74 58 62 72 40 64L22 72 32 56Z" fill="#fff"/></svg>
+</div></div></section>
+
+<style>
+#adulti .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,72px)}.vid{list-style:none;padding:0;margin:18px 0 0}.vid a{display:flex;align-items:center;gap:16px;min-height:62px;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.vid a:hover span{text-decoration:underline}
+.vid span{flex:1}.vid small{color:var(--soft);white-space:nowrap}.vid a::before{content:"";flex:none;width:40px;height:40px;background:var(--brick);clip-path:polygon(18% 6%,94% 50%,18% 94%)}
+@media(max-width:640px){#adulti .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="adulti" class="band"><div class="in"><h2>Catechesi per adulti</h2><div class="g">
 <div><h3>Chi mi ha toccato?</h3><p>Il ciclo di quest’anno pastorale.</p><ul class="vid"><li><a href="https://www.youtube.com/watch?v=yEu0jxUdo-8"><span>Sintomi e mali</span><small>1 h 28</small></a></li><li><a href="https://www.youtube.com/watch?v=F4RJNQI0h9Y"><span>La menzogna dietro ogni male</span><small>1 h 42</small></a></li><li><a href="https://www.youtube.com/watch?v=PqoXQdk0Uxo"><span>Medici e costi</span><small>1 h 31</small></a></li></ul></div>
 <div><h3>Cosa vuoi che io faccia?</h3><p>Il ciclo del 2026, concluso con il ritiro di Cozzo del 4 luglio.</p><ul class="vid"><li><a href="https://www.youtube.com/watch?v=gI4g19kf1As"><span>Chi sei veramente?</span><small>1 h 42</small></a></li><li><a href="https://www.youtube.com/watch?v=F5CmUlAxbq8"><span>I falsi desideri</span><small>1 h 31</small></a></li><li><a href="https://www.youtube.com/watch?v=W71ntjGyUBI"><span>Il punto di riferimento</span><small>1 h 47</small></a></li><li><a href="https://www.youtube.com/watch?v=AJtC1K8chuw"><span>Il disordine e l’accidia</span><small>1 h 31</small></a></li></ul></div></div>
 <p style="margin-top:28px">Il ritiro è in tre parti: <a href="https://www.youtube.com/watch?v=8s0cSH6ayLo">Esci!</a>, <a href="https://www.youtube.com/watch?v=8z7QqqatLQs">Caccia!</a>, <a href="https://www.youtube.com/watch?v=YmCye-59byY">Offri!</a> Da vedere anche <a href="https://www.youtube.com/watch?v=m8S1ggb_xrA">la testimonianza di padre Vito D’Amato su Chiara Corbella Petrillo</a>. Tutti i video sono sul <a href="https://www.youtube.com/@SanGiuseppeVercelli">canale YouTube della parrocchia</a>.</p></div></section>
@@ -213,7 +222,7 @@ h1{font-size:clamp(38px,5.6vw,68px)}header .t>p{font-size:21px;margin:.6em 0 1.4
 </style>
 <section id="sacramenti" class="band"><div class="in"><h2>I sacramenti: da dove cominciare</h2><dl>
 <div><dt>Battesimo</dt><dd>Parla con il parroco appena ci pensi: insieme si scelgono la data e la preparazione. Telefona al <a class="tl" href="tel:+393472340618">347&nbsp;2340618</a>. Padrino e madrina devono avere almeno 16 anni ed essere cresimati.</dd></div>
-<div><dt>Prima comunione e cresima</dt><dd>Il cammino passa dal catechismo. Le famiglie e i bambini si ritrovano alla messa delle 11 della domenica.</dd></div>
+<div><dt>Prima comunione e cresima</dt><dd>Il cammino passa dal <a href="#catechismo">catechismo</a>. Le famiglie e i bambini si ritrovano alla messa delle 11 della domenica.</dd></div>
 <div><dt>Da adulti</dt><dd>Se non hai ricevuto il battesimo o la cresima, puoi chiederli a qualunque età. Si comincia con un incontro.</dd></div>
 <div><dt>Matrimonio</dt><dd>Contatta la parrocchia prima di fissare tutto il resto: ci sono il percorso per fidanzati e i documenti da preparare.</dd></div>
 <div><dt>Confessione</dt><dd>Telefona per concordare un momento. Non serve preparare un discorso.</dd></div>
