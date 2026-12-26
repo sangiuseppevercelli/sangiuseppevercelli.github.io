@@ -283,7 +283,7 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 #galleria{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;margin:0;padding:0;background:#160f10;color:#fff}#galleria::backdrop{background:#160f10}#galleria[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #galleria .gt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(4vw,16px)}#galleria h2{font-size:26px;margin:0}
 #galleria button{min-width:48px;min-height:48px;border:2px solid #ffffff88;border-radius:4px;background:none;color:#fff;font:700 18px Atkinson,Verdana,sans-serif;cursor:pointer;padding:4px 16px;flex:none}
-#gfoto{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#gfoto figure{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:0 max(4vw,16px);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;text-align:center}#gfoto img{width:100%;height:100%;object-fit:contain}#gfoto figcaption{font-size:17px;min-height:1.6em}
+#gfoto{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#gfoto figure{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:0 max(4vw,16px);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;text-align:center}#gfoto img{width:100%;height:100%;object-fit:contain}#gfoto img[src*='veloces-giocatore']{object-fit:scale-down}#gfoto figcaption{font-size:17px;min-height:1.6em}
 #gfoto .vuota{margin:auto;padding:20px;max-width:34ch;text-align:center;font-size:22px}
 #galleria footer[hidden]{display:none}#galleria footer{display:flex;justify-content:center;align-items:center;gap:18px;padding:12px}#gconta{min-width:5em;text-align:center}
 </style>
@@ -350,7 +350,20 @@ const foto={
   cinelux:[['cinema-lux-sala.jpg','La sala e lo schermo del Cinema Lux'],['cinema-lux-proiettori.jpg','I proiettori a pellicola nella cabina di proiezione'],['cine-lux-concerto.jpg','La sala durante la serata benefica del 12 aprile 2026'],['cine-lux.jpg','L’edificio del Cinema Lux']],
   sacramenti:[],
   storia:[['parrocchia-dall-alto.jpg','Da sinistra: il Cinema Lux, l’oratorio, il campanile e la chiesa'],['apertura.jpg','La parrocchia vista dall’alto']],
-  veloces:[],
+  veloces:[
+    ['veloces-allievi-1979-80.jpg','Allievi Regionali, 1979/80'],
+    ['veloces-under-20-1981-82.jpg','Campionato Under 20, 1981/82'],
+    ['veloces-giovanissimi-coppa.jpg','I Giovanissimi che vinsero la Coppa Piemonte-Valle d’Aosta: 1-0 in finale contro il Casale'],
+    ['veloces-coppa.jpg','Con la coppa'],
+    ['veloces-campo-chiesa.jpg','Sul campo, con la chiesa di San Giuseppe sullo sfondo'],
+    ['veloces-ragazzi-bn.jpg','Una squadra di ragazzi'],
+    ['veloces-squadra-bn.jpg','Una squadra giovanile con gli accompagnatori'],
+    ['veloces-squadra-verde.jpg','Una squadra giovanile'],
+    ['veloces-rosso-blu.jpg','In maglia rossoblù'],
+    ['veloces-giocatore.jpg','Un giocatore'],
+    ['veloces-uomo-tribuna.jpg','Davanti alla tribuna'],
+    ['veloces-gruppo.jpg','Foto di gruppo'],
+    ['veloces-maglia-us-veloces.jpg','Con la maglia dell’U.S. Veloces Vercelli']],
   contatti:[['parrocchia-ingresso.jpg','Il cancello dell’oratorio e la porta della chiesa']]
 };
 const $=i=>document.getElementById(i),d=$('galleria'),g=$('gfoto');let n=0;
