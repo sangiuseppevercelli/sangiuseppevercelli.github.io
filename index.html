@@ -194,7 +194,7 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <div><p style="margin-top:0">La domenica ci troviamo tutti alle 10 in parrocchia e a seguire la Santa Messa delle 11, con le famiglie e i bambini del catechismo.</p><p style="margin-top:22px">Per gruppi, giorni e iscrizioni chiedi in parrocchia:</p><a class="tl" href="tel:+390161213375">0161&nbsp;213375</a></div>
 
 </div>
-<div id="chierichetti" style="margin-top:44px;border-top:1px solid #ffffff66;padding-top:26px"><h3>Gruppo chierichetti</h3><p>I bambini e i ragazzi che servono all’altare durante la Santa Messa.</p><p>Presentazione, incontri e contatti in arrivo.</p></div>
+<div id="chierichetti" style="margin-top:44px;border-top:1px solid #ffffff66;padding-top:26px"><h3>Gruppo chierichetti</h3><img class="gr" src="immagini/chierichetti-gruppo.jpg" width="1600" height="901" loading="lazy" alt="Il gruppo chierichetti con Vittorio, che tiene in mano una cornice"><p>I bambini e i ragazzi che servono all’altare durante la Santa Messa.</p><p>Presentazione, incontri e contatti in arrivo.</p></div>
 </div></section>
 
 <style>
@@ -407,6 +407,7 @@ nav{gap:7px;padding-block:10px 11px}nav a{border-radius:4px;font-weight:500;padd
 .apre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(28px,5vw,72px);align-items:center}.apre img{display:block;width:100%;height:auto;border-radius:4px}@media(max-width:800px){.apre{grid-template-columns:minmax(0,1fr)}}
 #attivita ul img{display:block;width:100%;height:auto}.sotto .apl{margin:18px 0 22px;padding:0;max-width:760px}#attivita .sotto .apl span svg{width:22px;height:22px}#attivita .tx{max-width:62ch;margin:0 0 14px;font-size:19px}.sotto .gr,#catechismo .gr{display:block;width:100%;height:auto;border-radius:4px;margin:0}#catechismo .apl{margin:0 0 36px;padding:0}#catechismo .apl span svg{width:22px;height:22px}#catechismo .g{align-items:start}
 .mp{gap:10px;padding-left:16px}header .mp{margin-top:14px;font-size:18px}
+#catechismo #chierichetti .apl{max-width:620px;margin:16px 0 20px}
 #galleria h2{font-size:30px;margin:0}#oratorio>svg{opacity:.35}
 html{scroll-padding-top:69px}@media(min-width:1000px){html{scroll-padding-top:125px}}@media(max-height:560px){html{scroll-padding-top:0}}
 </style>
@@ -507,7 +508,7 @@ for(const k in foto){
   const s=$(k),b=document.createElement('button'),h=s.querySelector('h2,h3').textContent;b.className='fg';b.type='button';
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Fotogallery';
   b.setAttribute('aria-label','Fotogallery: '+h);b.onclick=()=>apri(k,h);
-  if(k==='centro-estivo'||k==='pizza-cinema'||k==='storia'||k==='chierichetti')s.append(b);else if(k==='catechismo'||k==='pranzi'||k==='anziani'||k==='pellegrinaggi'){const m=s.querySelector('.gr');b.className='apl';b.innerHTML='<span aria-hidden="true">'+b.firstElementChild.outerHTML+'</span>';m.before(b);b.prepend(m)}else if(k==='parrocchia')$('storia').before(b);else if(k==='veloces')s.querySelector('.g>div').append(b);else{const i=s.querySelector('.in'),f=i.querySelector(':scope>footer');f?f.before(b):i.append(b)}
+  if(k==='centro-estivo'||k==='pizza-cinema'||k==='storia')s.append(b);else if(k==='catechismo'||k==='chierichetti'||k==='pranzi'||k==='anziani'||k==='pellegrinaggi'){const m=s.querySelector('.gr');b.className='apl';b.innerHTML='<span aria-hidden="true">'+b.firstElementChild.outerHTML+'</span>';m.before(b);b.prepend(m)}else if(k==='parrocchia')$('storia').before(b);else if(k==='veloces')s.querySelector('.g>div').append(b);else{const i=s.querySelector('.in'),f=i.querySelector(':scope>footer');f?f.before(b):i.append(b)}
 }
 g.addEventListener('scroll',segna,{passive:true});g.addEventListener('scroll',()=>g.querySelectorAll('video').forEach(v=>v.pause()),{passive:true});d.addEventListener('close',()=>g.querySelectorAll('video').forEach(v=>v.pause()));$('gprima').onclick=()=>vai(-1);$('gdopo').onclick=()=>vai(1);$('gchiudi').onclick=()=>d.close();
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')vai(-1);if(e.key==='ArrowRight')vai(1)});
