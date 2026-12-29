@@ -411,10 +411,11 @@ const foto={
   oratorio:[['oratorio-premio-gruppo.jpg','Premio di Bontà 2026: la foto di gruppo, 8 dicembre 2026'],['oratorio-premio-palco.jpg','Premio di Bontà 2026: sul palco del Teatro Civico di Vercelli, 8 dicembre 2026']],
   'centro-estivo':[],
   attivita:[],
+  pellegrinaggi:[['assisi-1.jpg','Pellegrinaggio ad Assisi 2024, Basilica di San Francesco'],['assisi-2.jpg','Pellegrinaggio ad Assisi 2024, San Damiano'],['assisi-3.jpg','Pellegrinaggio ad Assisi 2024, Cattedrale di San Rufino'],['assisi-4.jpg','Pellegrinaggio ad Assisi 2024'],['assisi-5.jpg','Pellegrinaggio ad Assisi 2024'],['assisi-6.jpg','Pellegrinaggio ad Assisi 2024, a tavola insieme']],
   ascolto:[],
   catechismo:[['catechismo-fuoco-1.jpg','Insieme attorno al fuoco, davanti alla chiesa'],['catechismo-fuoco-2.jpg','I bambini e i ragazzi attorno al fuoco'],['catechismo-salone.jpg','In salone, a braccia aperte'],['catechismo-cucina.jpg','In cucina, a preparare la merenda'],['catechismo-cioccolata.jpg','La cioccolata calda in salone'],['catechismo-pellegrinaggio.jpg','Pellegrinaggio alla Madonna degli Infermi, domenica 15 novembre 2026']],
   chierichetti:[['chierichetti-gruppo.jpg','Il gruppo chierichetti con Vittorio'],['chierichetti-regalo.jpg','Il regalo a Vittorio'],['chierichetti-quadro.jpg','“Al nostro capo chierichetti Vittorio”: la foto della festa dei chierichetti 2024']],
-  adulti:[['adulti-gruppo.jpg','Il gruppo delle catechesi per gli adulti in Ritiro a Verbania'],['adulti-incontro.jpg','Padre Vito D’Amato, padre spirituale di Chiara Corbella Petrillo'],['adulti-ascolto.jpg','In ascolto, durante l’incontro su Chiara Corbella Petrillo'],['adulti-ambone.jpg','All’ambone'],['adulti-messa.jpg','La Santa Messa, con il ritratto di Chiara Corbella Petrillo davanti all’altare']],
+  adulti:[['adulti-gruppo.jpg','Il gruppo delle catechesi per gli adulti in Ritiro a Verbania'],['adulti-incontro.jpg','Padre Vito D’Amato, padre spirituale di Chiara Corbella Petrillo'],['adulti-ascolto.jpg','In ascolto, durante l’incontro su Chiara Corbella Petrillo'],['adulti-ambone.jpg','All’ambone'],['adulti-messa.jpg','La Santa Messa, con il ritratto di Chiara Corbella Petrillo davanti all’altare'],['adulti-omelia.jpg','L’omelia'],['adulti-concelebrazione.jpg','La Santa Messa concelebrata']],
   coro:[],
   cinelux:[['cinema-lux-sala.jpg','La sala e lo schermo del Cinema Lux'],['cinema-lux-proiettori.jpg','I proiettori a pellicola nella cabina di proiezione'],['cine-lux-concerto.jpg','La sala durante la serata benefica del 12 aprile 2026'],['cine-lux.jpg','L’edificio del Cinema Lux']],
   sacramenti:[],
@@ -496,7 +497,7 @@ for(const k in foto){
   const s=$(k),b=document.createElement('button'),h=s.querySelector('h2,h3').textContent;b.className='fg';b.type='button';
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Fotogallery';
   b.setAttribute('aria-label','Fotogallery: '+h);b.onclick=()=>apri(k,h);
-  if(k==='centro-estivo'||k==='storia'||k==='chierichetti')s.append(b);else if(k==='catechismo')$('chierichetti').before(b);else if(k==='parrocchia')$('storia').before(b);else if(k==='veloces')s.querySelector('.g>div').append(b);else{const i=s.querySelector('.in'),f=i.querySelector(':scope>footer');f?f.before(b):i.append(b)}
+  if(k==='centro-estivo'||k==='storia'||k==='chierichetti')s.append(b);else if(k==='catechismo')$('chierichetti').before(b);else if(k==='pellegrinaggi'){const c=s.querySelector('.chiudi');b.style.marginBottom='18px';c.before(b)}else if(k==='parrocchia')$('storia').before(b);else if(k==='veloces')s.querySelector('.g>div').append(b);else{const i=s.querySelector('.in'),f=i.querySelector(':scope>footer');f?f.before(b):i.append(b)}
 }
 g.addEventListener('scroll',segna,{passive:true});$('gprima').onclick=()=>vai(-1);$('gdopo').onclick=()=>vai(1);$('gchiudi').onclick=()=>d.close();
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')vai(-1);if(e.key==='ArrowRight')vai(1)});
