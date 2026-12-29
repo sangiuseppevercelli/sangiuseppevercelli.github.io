@@ -64,6 +64,7 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <div class="g"><div class="dom"><h3>Domenica e festivi</h3><b class="n">9.00</b><b class="n">11.00</b><p class="dove">In chiesa</p></div>
 <div><h3>Sabato e prefestivi</h3><b class="n">18.00</b><p class="dove">In chiesa</p><p>Il rosario è alle 17.30</p></div>
 <div><h3>Da martedì a venerdì</h3><b class="n" id="fer">17.30</b><p class="dove">In cappella Locati</p><p>Il lunedì non c’è la Santa Messa</p></div></div>
+<details class="cp"><summary>Orari Messe Comunità Pastorale 21</summary><div><span class="incor">In costruzione</span><dl><div><dt>Cattedrale di Sant’Eusebio</dt><dd>Orari in arrivo</dd></div><div><dt>Sant’Agnese</dt><dd>Orari in arrivo</dd></div><div><dt>San Bernardo</dt><dd>Orari in arrivo</dd></div><div><dt>San Giuseppe</dt><dd>Gli orari qui sopra</dd></div></dl></div></details>
 <footer><p>Per far celebrare una Santa Messa per i tuoi defunti, telefona a Edoardo: <a class="tl" href="tel:+393391328192">339&nbsp;1328192</a>.</p></footer></div></section>
 
 <style>
@@ -378,6 +379,7 @@ nav{gap:7px;padding-block:10px 11px}nav a{border-radius:4px;font-weight:500;padd
 .btn{border-radius:3px;transition:filter .15s}.btn:hover{filter:brightness(1.06)}#oratorio .segui .btn,.soc svg{border-radius:6px}
 .fg{border-width:1px;border-radius:3px;font-weight:400;font-size:17px;min-height:46px}.chiudi,.copia{border-width:1px;border-radius:3px}
 .chi a,.pres a,#catechismo .tl,.num .tl,#contatti .big{font-weight:500}.chi li,.soc a,.art a{border-color:#ffffff3d}
+.cp{margin-top:32px}.cp summary{display:flex;align-items:center;width:max-content;max-width:100%;min-height:48px;padding:8px 20px;border:1px solid currentColor;border-radius:3px;font-size:17px;line-height:1.3;cursor:pointer;list-style:none}.cp summary::-webkit-details-marker{display:none}.cp summary:hover{background:#ffffff1f}.cp summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 2px 0 14px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.cp[open] summary::after{margin-top:4px;transform:rotate(225deg)}.cp>div{background:#fff;color:#2a191b;border-radius:3px;margin-top:12px;padding:clamp(20px,3vw,34px)}.cp dl{margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px 32px}.cp dl div{border-top:1px solid #2a191b;padding-top:12px}.cp dt{font:500 23px/1.2 Jost,sans-serif}.cp dd{margin:6px 0 0}
 #galleria h2{font-size:30px;margin:0}#oratorio>svg{opacity:.35}
 html{scroll-padding-top:69px}@media(min-width:1000px){html{scroll-padding-top:125px}}@media(max-height:560px){html{scroll-padding-top:0}}
 </style>
@@ -385,7 +387,6 @@ html{scroll-padding-top:69px}@media(min-width:1000px){html{scroll-padding-top:12
 {
 // FOTOGALLERY: per ogni sezione, l'elenco delle foto: ['nome-file.jpg','didascalia']. I file stanno nella cartella "immagini".
 const foto={
-  orari:[],
   parrocchia:[['apertura.jpg','La parrocchia vista dall’alto'],['locale-chiesa.jpg','La chiesa e il campanile']],
   oratorio:[['oratorio-premio-gruppo.jpg','Premio di Bontà 2026: la foto di gruppo, 8 dicembre 2026'],['oratorio-premio-palco.jpg','Premio di Bontà 2026: sul palco del Teatro Civico di Vercelli, 8 dicembre 2026']],
   'centro-estivo':[],
