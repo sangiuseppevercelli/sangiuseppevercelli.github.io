@@ -416,6 +416,8 @@ if(typeof santoDelGiorno==='function'){
 // LETTURE DEL GIORNO: pagina della Conferenza episcopale italiana, con la data di oggi.
 document.getElementById('letture').href='https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia='+iso(giorno(0)).replaceAll('-','');
 for(const b of document.querySelectorAll('.ap')){const p=document.getElementById(b.getAttribute('aria-controls')),v=x=>{p.hidden=!x;b.setAttribute('aria-expanded',x)};b.onclick=()=>v(p.hidden);p.querySelector('.ch').onclick=()=>{v(false);b.focus()}}
+// I collegamenti si fermano subito sotto il menu, qualunque sia la sua altezza.
+{const n=document.querySelector('nav'),h=()=>document.documentElement.style.scrollPaddingTop=(getComputedStyle(n).position==='sticky'?n.offsetHeight-1:0)+'px';h();new ResizeObserver(h).observe(n)}
 for(const c of document.querySelectorAll('.copia'))c.onclick=()=>{const i=c.parentNode.querySelector('.iban'),m=c.nextElementSibling;(navigator.clipboard?navigator.clipboard.writeText(i.textContent.replace(/ /g,'')):Promise.reject()).then(()=>m.textContent='Copiato',()=>{getSelection().selectAllChildren(i);m.textContent='Selezionato'})};
 // Eventi passati: gli appuntamenti scaduti vi entrano da soli; si vedono solo quelli degli ultimi due mesi.
 {const u=document.getElementById('passati'),o=iso(giorno(0)),m=new Date(Date.UTC(+p.year,p.month-3,1)),fine=new Date(Date.UTC(+p.year,p.month-2,0)).getUTCDate();m.setUTCDate(Math.min(+p.day,fine));
@@ -532,6 +534,10 @@ nav{gap:7px;padding-block:10px 11px}nav a{border-radius:4px;font-weight:500;padd
 .dcg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px clamp(28px,5vw,64px);align-items:start}.dcg figure{margin:0}.dcg button{display:block;width:100%;padding:0;border:0;border-radius:4px;overflow:hidden;background:none;cursor:zoom-in}.dcg button:hover{box-shadow:0 10px 26px #2a191b40}.dcg img{display:block;width:100%;height:auto}.dcg figcaption{margin-top:10px;font-size:16px;line-height:1.4}.dcg figcaption b{display:block;font-size:17px}@media(max-width:760px){.dcg{grid-template-columns:minmax(0,1fr)}.dcg figure{max-width:260px}}
 #sacramenti .btx dd.dcg{max-width:none;margin:0}#sacramenti .btx a{color:#8f3d2a}.dcg>div>p{max-width:70ch}#sacramenti .dcg img{border:1px solid #2a191b26}.corsi{list-style:none;margin:18px 0;padding:0}.corsi li{padding:14px 18px;margin-bottom:10px;background:#fff;border-left:5px solid #ecc666;border-radius:3px}.corsi h4{margin:0;font:500 21px/1.25 Jost,sans-serif;color:#8f3d2a}.corsi p{margin:.3em 0 0}
 #coro .fg{margin-bottom:18px}
+/* MENU: tutti i tasti sempre visibili. Telefono: 4+4+3+3; tablet e telefono di traverso: 7+7; computer: 7+7 grandi. */
+@media(max-width:999px){nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:6px 10px 7px;overflow:visible}nav a{min-height:42px;padding:2px 3px 4px;font-size:clamp(14px,2.1vw,18px);line-height:1.05}}
+@media(max-width:640px){nav{grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;padding:5px 8px 6px}nav a{grid-column:span 3;min-height:37px;font-size:clamp(13px,3.9vw,16px)}nav a:nth-child(n+9){grid-column:span 4}}
+@media(max-height:560px) and (min-width:560px){nav{position:sticky;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding-block:4px 5px}nav a,nav a:nth-child(n+9){grid-column:auto;min-height:34px;padding-block:1px 3px;font-size:clamp(13px,1.9vw,17px)}}
 #galleria h2{font-size:30px;margin:0}#oratorio>svg{opacity:.35}
 html{scroll-padding-top:69px}@media(min-width:1000px){html{scroll-padding-top:125px}}@media(max-height:560px){html{scroll-padding-top:0}}
 </style>
