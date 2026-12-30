@@ -85,7 +85,10 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 .wa{display:flex;align-items:center;gap:24px;margin-top:48px;padding:24px 28px;background:#2b5f42;color:#fff;border-radius:4px}.wa svg{flex:none}.wa p{margin:.3em 0 0}@media(max-width:640px){.wa{align-items:flex-start;padding:22px 20px;gap:16px}.wa svg{width:44px;height:44px}}.ev{list-style:none;margin:0;padding:0}.ev li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}.ev b.n{font-size:44px;color:var(--link)}.ev p{margin:.2em 0}
 @media(max-width:640px){#avvisi .g{grid-template-columns:minmax(0,1fr)}.ev li{grid-template-columns:60px minmax(0,1fr)}}
 </style>
-<section id="avvisi" class="band"><div class="in"><h2>Avvisi</h2><div class="g">
+<section id="avvisi" class="band"><div class="in"><h2>Avvisi</h2><button type="button" id="calb" aria-expanded="false" aria-controls="cal"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"/></svg>Calendario Parrocchiale</button>
+<div id="cal" hidden><div class="calg"><div><div class="calt"><button type="button" id="calp" aria-label="Mese precedente">←</button><h3 id="calm" aria-live="polite"></h3><button type="button" id="caln" aria-label="Mese successivo">→</button></div><table><thead><tr><th abbr="lunedì">L</th><th abbr="martedì">M</th><th abbr="mercoledì">M</th><th abbr="giovedì">G</th><th abbr="venerdì">V</th><th abbr="sabato">S</th><th abbr="domenica">D</th></tr></thead><tbody id="calc"></tbody></table></div><div><ul id="call"></ul><p id="cal0" hidden>Per questo mese non ci sono ancora appuntamenti in calendario.</p></div></div>
+<p class="cals"><b>Ogni settimana</b> Sante Messe sabato alle 18.00 e domenica alle 9.00 e alle 11.00; <a href="#orari">tutti gli orari</a>. <a href="#catechismo">Catechismo</a> la domenica alle 10.00. <a href="#oratorio">Oratorio</a> il sabato dalle 15.00 alle 18.00.</p></div>
+<div class="g">
 <div style="align-self:start"><div class="pat" data-fino="2027-01-06"><h3 style="margin-top:0;font-size:30px">Sante Messe di fine anno e dell’Epifania</h3><ul class="fe">
 <li data-fino="2026-12-31"><b>Giovedì 31 dicembre</b><b>18.00</b><span>Santa Messa con il canto del Te Deum</span></li>
 <li data-fino="2027-01-01"><b>Venerdì 1 gennaio</b><b>9.00 e 11.00</b></li>
@@ -391,6 +394,39 @@ for(let n=0;n<8;n++){
 }
 }
 </script>
+<script>
+{
+// CALENDARIO PARROCCHIALE: si compila da solo con gli appuntamenti e gli orari scritti negli Avvisi (anche quelli passati) e con le feste dell'anno liturgico.
+// Per aggiungere un giorno che non e' negli Avvisi: ['anno-mese-giorno','titolo','dettagli'].
+const altri=[['2027-03-19','Festa di San Giuseppe','La festa del nostro patrono. Il programma sarà pubblicato negli avvisi.']];
+const $=i=>document.getElementById(i),oggi=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(new Date()),ev={};
+const metti=(g,t,d,festa)=>{const l=ev[g]??=[];if(!l.some(e=>e.t===t))l.push({t,d,festa})};
+for(const e of document.querySelectorAll('#prossimi li,#passati li'))metti(e.dataset.fino||e.dataset.giorno,e.querySelector('h3').textContent,[...e.querySelector('p').cloneNode(true).childNodes]);
+for(const e of document.querySelectorAll('.pat .fe li')){const b=e.querySelectorAll('b'),s=e.querySelector('span');metti(e.dataset.fino,s?s.textContent:'Sante Messe','Ore '+b[1].textContent)}
+for(const a of altri)metti(...a);
+const feste=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114,P=(k)=>new Date(Date.UTC(y,(n/31|0)-1,n%31+1+k)).toISOString().slice(0,10);
+return[[y+'-01-01','Maria Santissima Madre di Dio'],[y+'-01-06','Epifania del Signore'],[P(-46),'Mercoledì delle Ceneri'],[P(-7),'Domenica delle Palme'],[P(-3),'Giovedì Santo'],[P(-2),'Venerdì Santo'],[P(-1),'Sabato Santo'],[P(0),'Pasqua di Risurrezione'],[P(42),'Ascensione del Signore'],[P(49),'Pentecoste'],[P(63),'Corpus Domini'],[y+'-08-15','Assunzione della Beata Vergine Maria'],[y+'-11-01','Tutti i Santi'],[y+'-11-02','Commemorazione dei fedeli defunti'],[y+'-12-08','Immacolata Concezione'],[y+'-12-25','Natale del Signore']]};
+const primo=Object.keys(ev).sort()[0].slice(0,7),anni=new Set;let y=+oggi.slice(0,4),m=+oggi.slice(5,7)-1;const y0=y,m0=m;
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const mostra=()=>{
+  if(!anni.has(y)){anni.add(y);for(const[g,t]of feste(y))metti(g,t,'',true)}
+  const k=y+'-'+String(m+1).padStart(2,'0'),d1=new Date(Date.UTC(y,m,1)),n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),v=(d1.getUTCDay()+6)%7,lista=$('call');
+  $('calm').textContent=d1.toLocaleDateString('it-IT',{timeZone:'UTC',month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase());
+  $('calp').disabled=k<=primo;$('caln').disabled=(y-y0)*12+m-m0>=12;$('calc').replaceChildren();lista.replaceChildren();
+  let r;for(let i=0;i<Math.ceil((v+n)/7)*7;i++){if(i%7===0)$('calc').append(r=el('tr'));const g=i-v+1,c=el('td');r.append(c);if(g<1||g>n)continue;
+    const s=k+'-'+String(g).padStart(2,'0'),e=ev[s];
+    if(e){const b=el('button',g);b.type='button';b.setAttribute('aria-label',g+': '+e.map(x=>x.t).join(', '));if(e.every(x=>x.festa))b.className='f';b.onclick=()=>{for(const x of lista.children)x.classList.toggle('su',x.dataset.g===s);lista.querySelector('.su').scrollIntoView({block:'nearest',behavior:'smooth'})};c.append(b)}else c.append(el('span',g));
+    if(s===oggi){c.className='dioggi';c.setAttribute('aria-current','date')}
+    if(e){const li=el('li');li.dataset.g=s;if(s<oggi)li.className='pa';li.append(el('b',g,'n'));const w=el('div');w.append(el('small',new Date(Date.UTC(y,m,g)).toLocaleDateString('it-IT',{timeZone:'UTC',weekday:'long'})));
+      for(const x of e){w.append(el('h4',x.t));if(x.d.length){const q=el('p');typeof x.d==='string'?q.textContent=x.d:q.append(...x.d.map(z=>z.cloneNode(true)));w.append(q)}}li.append(w);lista.append(li)}
+  }
+  $('cal0').hidden=!!lista.children.length;
+};
+const vai=q=>{m+=q;if(m<0){m=11;y--}else if(m>11){m=0;y++}mostra()};
+$('calp').onclick=()=>vai(-1);$('caln').onclick=()=>vai(1);
+$('calb').onclick=()=>{const o=$('cal').hidden;$('cal').hidden=!o;$('calb').setAttribute('aria-expanded',o);if(o)mostra()};
+}
+</script>
 <style>
 /* Veste grafica: titoli e numeri grandi in Bodoni, fili sottili, piu respiro. */
 @font-face{font-family:Bodoni;src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -425,6 +461,12 @@ nav{gap:7px;padding-block:10px 11px}nav a{border-radius:4px;font-weight:500;padd
 .cpb{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:32px}.cpb button{display:flex;align-items:center;justify-content:space-between;max-width:100%;min-height:58px;padding:10px 24px;border:1px solid #ecc666;border-radius:3px;background:#ecc666;color:#2a191b;font-family:inherit;font-weight:700;font-size:20px;line-height:1.3;text-align:left;cursor:pointer}.cpb button:hover{background:#f3d37f}.cpb button::after{content:"";flex:none;width:8px;height:8px;margin:-4px 2px 0 14px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.cpb button[aria-expanded=true]::after{margin-top:4px;transform:rotate(225deg)}.cpp{background:#fff;color:#2a191b;border-radius:3px;margin-top:14px;padding:clamp(20px,3vw,34px)}#orari .cpp h3{font-size:26px}.chcp{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 30px}.chcp li{display:flex;flex-direction:column}.chcp img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}.chcp small{margin-top:6px;font-size:14px;line-height:1.4;color:#5c5557}#orari .chcp small a{display:inline;min-height:0;padding:0;margin:0;font:inherit;color:inherit}.chcp h4{margin:16px 0 0;font:500 24px/1.2 Jost,sans-serif}.chcp p{margin:.5em 0 0;font-size:18px}.chcp .lu{margin-top:.2em;color:#5c5557;font-size:17px}.chcp .pa{margin-top:auto;padding-top:16px}#orari .chcp .te a{display:flex;align-items:center;width:max-content;min-height:44px;font:500 21px/1.3 Jost,sans-serif;color:#8f3d2a}.chcp .pa b{display:block;font:500 21px/1.3 Jost,sans-serif;color:#8f3d2a}@media(max-width:900px){.chcp{grid-template-columns:minmax(0,1fr);max-width:520px}}@media(max-width:640px){.cpb button{width:100%}}
 #storia .apl{padding:0}#storia .apl .ampia{margin:0}#parrocchia #storia .apl+.dida{margin:10px 0 36px!important}#storia .apl span svg{width:22px;height:22px}
 .soc img{flex:none;width:46px;height:46px;border-radius:6px;background:#fff}
+#calb{display:flex;align-items:center;gap:14px;max-width:100%;min-height:58px;margin:0 0 36px;padding:10px 24px;border:0;border-radius:3px;background:#8f3d2a;color:#fff;font-family:inherit;font-weight:700;font-size:20px;line-height:1.3;text-align:left;cursor:pointer}#calb:hover{background:#a14a35}#calb svg{flex:none}#calb::after{content:"";flex:none;width:8px;height:8px;margin:-4px 2px 0 4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}#calb[aria-expanded=true]::after{margin-top:4px;transform:rotate(225deg)}
+#cal{background:#f7f1e6;color:#2a191b;border-radius:3px;margin:-22px 0 48px;padding:clamp(18px,3vw,36px)}#cal a{color:#8f3d2a}.calg{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:32px clamp(28px,5vw,64px);align-items:start}.calt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.calt h3{font-size:27px;text-align:center}.calt button{flex:none;width:48px;height:48px;border:1px solid #2a191b;border-radius:3px;background:none;color:inherit;font-size:20px;cursor:pointer}.calt button:disabled{opacity:.3;cursor:default}
+#cal table{width:100%;border-collapse:collapse;table-layout:fixed}#cal th{padding:6px 0;font-size:16px;color:#5c4a4c}#cal td{padding:2px;height:50px;text-align:center;font-size:18px}#cal td>*{display:grid;place-items:center;width:100%;max-width:48px;height:46px;margin:auto;border-radius:50%}#cal td button{padding:0;border:0;background:#ecc666;color:#2a191b;font:inherit;font-weight:700;cursor:pointer}#cal td button.f{background:#e9d9cf}#cal td button:hover{filter:brightness(.94)}#cal .dioggi>*{box-shadow:inset 0 0 0 2px #8f3d2a}
+#call{list-style:none;margin:0;padding:0}#call li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:14px 10px;border-top:1px solid #2a191b33;scroll-margin:130px}#call li:first-child{border-top:0}#call .su{background:#fbe6b0}#call b.n{font:500 36px/1 Bodoni,Georgia,serif;font-variant-numeric:lining-nums;color:#8f3d2a}#call small{color:#5c4a4c}#call h4{margin:2px 0 0;font:500 22px/1.25 Jost,sans-serif}#call p{margin:.25em 0 .4em;font-size:17px}#call .pa b.n,#call .pa h4{color:#6a5a5c}
+.cals{margin:26px 0 0;padding-top:18px;border-top:1px solid #2a191b33;max-width:none}.cals b{display:block}
+@media(max-width:860px){.calg{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){#calb{width:100%}}
 #galleria h2{font-size:30px;margin:0}#oratorio>svg{opacity:.35}
 html{scroll-padding-top:69px}@media(min-width:1000px){html{scroll-padding-top:125px}}@media(max-height:560px){html{scroll-padding-top:0}}
 </style>
