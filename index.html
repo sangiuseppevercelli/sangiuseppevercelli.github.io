@@ -143,6 +143,14 @@ document.getElementById('bac0').hidden=n>0}
 <div><dt>Parroco</dt><dd>don Luciano Condina</dd></div>
 <div><dt>Indirizzo</dt><dd>Via Leon Battista Alberti&nbsp;3<br>13100 Vercelli</dd></div>
 <div><dt>Telefono</dt><dd><a class="tl" href="tel:+390161213375">0161&nbsp;213375</a></dd></div></dl>
+<div class="cpb" id="consigli"><button type="button" aria-expanded="false" aria-controls="cons-parr">Consiglio parrocchiale</button><button type="button" aria-expanded="false" aria-controls="cons-cp21">Consiglio di Comunità Pastorale 21</button></div>
+<div id="cons-parr" class="cpp ver" hidden><h3>Consiglio parrocchiale</h3>
+<!-- VERBALI: il file va nella cartella "verbali"; il piu' recente in alto. Esempio: <li><a href="verbali/nome-file.pdf">Verbale del 12 gennaio 2027</a><small>PDF</small></li> -->
+<ul></ul><p>I verbali saranno pubblicati qui.</p></div>
+<div id="cons-cp21" class="cpp ver" hidden><h3>Consiglio di Comunità Pastorale 21</h3>
+<!-- VERBALI: il file va nella cartella "verbali"; il piu' recente in alto. Esempio: <li><a href="verbali/nome-file.pdf">Verbale del 12 gennaio 2027</a><small>PDF</small></li> -->
+<ul></ul><p>I verbali saranno pubblicati qui.</p></div>
+<script>document.querySelectorAll('#consigli button').forEach((b,i,t)=>b.onclick=()=>t.forEach(x=>{const o=x===b&&x.getAttribute('aria-expanded')!=='true';x.setAttribute('aria-expanded',o);document.getElementById(x.getAttribute('aria-controls')).hidden=!o}))</script>
 <div id="storia"><h3 class="tst">Storia</h3><p class="lst">Prima il cinema e il campo, poi la chiesa.</p><p style="margin-bottom:34px">Gli edifici si devono a monsignor Picco, che cominciò dai luoghi in cui incontrare i ragazzi.</p>
 <img class="ampia" src="immagini/parrocchia-dall-alto.jpg" width="1800" height="960" loading="lazy" alt="Gli edifici della parrocchia in via Alberti visti dall’alto"><p class="dida">Da sinistra: il Cinema Lux, l’oratorio, il campanile e la chiesa.</p>
 <ol><li><b class="n">1951</b><p>Il cinema</p></li><li><b class="n">1952</b><p>Il campo sportivo</p></li><li><b class="n">1958</b><p>L’oratorio di Santa Maria Maggiore si trasferisce qui</p></li><li><b class="n">1962</b><p>La chiesa, costruita in due anni</p></li><li><b class="n">1994</b><p>San Giuseppe diventa parrocchia, il 17 dicembre</p></li></ol>
@@ -493,6 +501,7 @@ nav{gap:7px;padding-block:10px 11px}nav a{border-radius:4px;font-weight:500;padd
 @media(max-width:860px){.calg{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){#calb{width:100%}}
 #cal td button.q{background:none;font-weight:400}#cal td button.q:hover{background:#0001}#call.solo .pa{display:none}#calpa{min-height:46px;margin-bottom:12px;padding:8px 18px;border:1px solid #2a191b;border-radius:3px;background:none;color:inherit;font:inherit;font-size:17px;cursor:pointer}@media(min-width:861px){#call{max-height:620px;overflow-y:auto;padding-right:10px}}#call .pr{list-style:none;margin:4px 0 6px;padding:0}#call .pr li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:3px 0;border:0;font-size:18px;line-height:1.4}#call .pr .z{font-weight:700}#call .pr span:first-child:empty{display:none}#call .pr span:first-child:empty+span{grid-column:1/-1}
 #bacheca{margin-top:60px;border-top:1px solid var(--line);padding-top:40px}#bacheca .tst{margin-bottom:26px}.bac{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:34px 30px}.bac button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:none;cursor:zoom-in;transition:box-shadow .15s}.bac button:hover{box-shadow:0 10px 26px #2a191b40}.bac img{display:block;width:100%;height:auto}.bac h4{margin:14px 0 0;font:500 23px/1.2 Jost,sans-serif}.bac p{margin:.3em 0 0;font-size:17px}@media(max-width:560px){.bac{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.bac h4{font-size:20px}}
+.ver h3{font-size:26px}.ver ul{list-style:none;margin:14px 0 0;padding:0}.ver li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;border-top:1px solid #2a191b33}.ver li a{display:flex;align-items:center;min-height:52px;font-size:20px;color:#8f3d2a}.ver ul:not(:empty)+p{display:none}
 #galleria h2{font-size:30px;margin:0}#oratorio>svg{opacity:.35}
 html{scroll-padding-top:69px}@media(min-width:1000px){html{scroll-padding-top:125px}}@media(max-height:560px){html{scroll-padding-top:0}}
 </style>
