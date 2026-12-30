@@ -143,12 +143,13 @@ document.getElementById('bac0').hidden=n>0}
 <div><dt>Parroco</dt><dd>don Luciano Condina</dd></div>
 <div><dt>Indirizzo</dt><dd>Via Leon Battista Alberti&nbsp;3<br>13100 Vercelli</dd></div>
 <div><dt>Telefono</dt><dd><a class="tl" href="tel:+390161213375">0161&nbsp;213375</a></dd></div></dl>
-<div class="cpb" id="consigli"><button type="button" aria-expanded="false" aria-controls="cons-parr">Consiglio Parrocchiale</button><button type="button" aria-expanded="false" aria-controls="cons-cp21">Consiglio di Comunità Pastorale 21</button></div>
+<div class="cpb" id="consigli"><button type="button" aria-expanded="false" aria-controls="cons-parr">Consiglio Parrocchiale</button><button type="button" aria-expanded="false" aria-controls="cons-econ">Consiglio Affari Economici</button><button type="button" aria-expanded="false" aria-controls="cons-cp21">Consiglio di Comunità Pastorale 21</button></div>
 <div id="cons-parr" class="cpp ver" hidden><h3>Consiglio Parrocchiale</h3>
 <p>Il Consiglio Parrocchiale è un momento significativo della partecipazione all’azione pastorale della parrocchia, e si realizza anche mediante il “consigliare nella Chiesa”, in vista del comune discernimento per il servizio al Vangelo.</p><p>Il consigliare nella Chiesa non è facoltativo, ma è necessario per il cammino da compiere e per le scelte pastorali da fare.</p><p>Il Consiglio Parrocchiale è un ambito della collaborazione tra parroco e collaboratori ed è uno strumento tipicamente ecclesiale, la cui natura è qualificata dal diritto-dovere di tutti i battezzati alla partecipazione corresponsabile e dall’ecclesiologia di comunione.</p>
 <h4>I verbali</h4>
 <!-- VERBALI: il file va nella cartella "verbali"; il piu' recente in alto. Esempio: <li><a href="verbali/nome-file.pdf">Verbale del 12 gennaio 2027</a><small>PDF</small></li> -->
 <ul></ul><p>I verbali saranno pubblicati qui.</p></div>
+<div id="cons-econ" class="cpp ver" hidden><h3>Consiglio Affari Economici</h3><p>Presentazione in arrivo.</p></div>
 <div id="cons-cp21" class="cpp ver" hidden><h3>Consiglio di Comunità Pastorale 21</h3>
 <!-- VERBALI: il file va nella cartella "verbali"; il piu' recente in alto. Esempio: <li><a href="verbali/nome-file.pdf">Verbale del 12 gennaio 2027</a><small>PDF</small></li> -->
 <ul></ul><p>I verbali saranno pubblicati qui.</p></div>
@@ -554,7 +555,6 @@ html{scroll-padding-top:69px}@media(min-width:1000px){html{scroll-padding-top:12
 {
 // FOTOGALLERY: per ogni sezione, l'elenco delle foto: ['nome-file.jpg','didascalia']. I file stanno nella cartella "immagini".
 const foto={
-  parrocchia:[['apertura.jpg','La parrocchia vista dall’alto'],['locale-chiesa.jpg','La chiesa e il campanile']],
   oratorio:[['oratorio-premio-gruppo.jpg','Premio di Bontà 2026: la foto di gruppo, 8 dicembre 2026'],['oratorio-premio-palco.jpg','Premio di Bontà 2026: sul palco del Teatro Civico di Vercelli, 8 dicembre 2026']],
   'pizza-cinema':[],
   'centro-estivo':[],
