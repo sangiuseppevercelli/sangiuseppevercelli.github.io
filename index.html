@@ -86,7 +86,7 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 @media(max-width:640px){#avvisi .g{grid-template-columns:minmax(0,1fr)}.ev li{grid-template-columns:60px minmax(0,1fr)}}
 </style>
 <section id="avvisi" class="band"><div class="in"><h2>Avvisi</h2><button type="button" id="calb" aria-expanded="false" aria-controls="cal"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"/></svg>Calendario Parrocchiale</button>
-<div id="cal" hidden><div class="calg"><div><div class="calt"><button type="button" id="calp" aria-label="Mese precedente">←</button><h3 id="calm" aria-live="polite"></h3><button type="button" id="caln" aria-label="Mese successivo">→</button></div><table><thead><tr><th abbr="lunedì">L</th><th abbr="martedì">M</th><th abbr="mercoledì">M</th><th abbr="giovedì">G</th><th abbr="venerdì">V</th><th abbr="sabato">S</th><th abbr="domenica">D</th></tr></thead><tbody id="calc"></tbody></table></div><div><ul id="call"></ul><p id="cal0" hidden>Per questo mese non ci sono ancora appuntamenti in calendario.</p></div></div>
+<div id="cal" hidden><div class="calg"><div><div class="calt"><button type="button" id="calp" aria-label="Mese precedente">←</button><h3 id="calm" aria-live="polite"></h3><button type="button" id="caln" aria-label="Mese successivo">→</button></div><table><thead><tr><th abbr="lunedì">L</th><th abbr="martedì">M</th><th abbr="mercoledì">M</th><th abbr="giovedì">G</th><th abbr="venerdì">V</th><th abbr="sabato">S</th><th abbr="domenica">D</th></tr></thead><tbody id="calc"></tbody></table></div><div><button type="button" id="calpa" hidden>Mostra anche i giorni passati</button><ul id="call"></ul><p id="cal0" hidden>Per questo mese non ci sono ancora appuntamenti in calendario.</p></div></div>
 <p class="cals"><b>Ogni settimana</b> Sante Messe sabato alle 18.00 e domenica alle 9.00 e alle 11.00; <a href="#orari">tutti gli orari</a>. <a href="#catechismo">Catechismo</a> la domenica alle 10.00. <a href="#oratorio">Oratorio</a> il sabato dalle 15.00 alle 18.00.</p></div>
 <div class="g">
 <div style="align-self:start"><div class="pat" data-fino="2027-01-06"><h3 style="margin-top:0;font-size:30px">Sante Messe di fine anno e dell’Epifania</h3><ul class="fe">
@@ -110,6 +110,19 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <li data-giorno="2026-12-08"><b class="n">8</b><div><h3>Il Premio di Bontà all’oratorio</h3><p>Martedì 8 dicembre. La consegna al Teatro Civico di Vercelli. <a href="#oratorio">Vai all’oratorio</a></p></div></li>
 <li data-giorno="2026-11-15"><b class="n">15</b><div><h3>La menzogna dietro ogni male</h3><p>Domenica 15 novembre. Secondo incontro del ciclo “Chi mi ha toccato?”. <a href="https://www.youtube.com/watch?v=F4RJNQI0h9Y">Guarda il video</a></p></div></li></ul><p id="nessuno" hidden>Nessun evento negli ultimi due mesi.</p></div></details></div>
 </div>
+<div id="bacheca"><h3 class="tst">Bacheca</h3>
+<!-- LOCANDINE: data-scade e' la data dell'evento (anno-mese-giorno). La locandina sparisce da sola due giorni dopo. -->
+<ul class="bac">
+<li data-scade="2026-12-31"><button type="button"><img src="immagini/locandina-capodanno-2026.jpg" width="1131" height="1600" loading="lazy" alt="Locandina: Capodanno, festeggiamo insieme il 31 dicembre alle 20.00 all’Oratorio San Giuseppe"></button><h4>Capodanno insieme</h4><p>Giovedì 31 dicembre alle 20.00, all’Oratorio San Giuseppe.</p></li>
+<li data-scade="2027-01-18"><button type="button"><img src="immagini/locandina-la-luce-del-mondo.jpg" width="1132" height="1600" loading="lazy" alt="Locandina del film d’animazione La luce del mondo, al Movie Planet di Borgo Vercelli"></button><h4>La luce del mondo</h4><p>Il film al Movie Planet di Borgo Vercelli: sabato 16 e domenica 17 gennaio alle 15.00, lunedì 18 alle 19.00. <a href="https://www.lucedelmondofilm.it" target="_blank" rel="noopener">Informazioni sul film</a></p></li>
+<li data-scade="2026-12-31"><button type="button"><img src="immagini/locandina-calendario-dicembre-2026.jpg" width="1131" height="1600" loading="lazy" alt="Il calendario parrocchiale di dicembre 2026"></button><h4>Calendario di dicembre</h4><p>Le Sante Messe e gli appuntamenti del mese.</p></li>
+</ul><p id="bac0" hidden>In questo momento non ci sono locandine.</p></div>
+<script>
+// BACHECA: nasconde le locandine due giorni dopo la data in data-scade.
+{const o=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(new Date());let n=0;
+for(const l of document.querySelectorAll('.bac li')){const d=new Date(l.dataset.scade+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+2);l.hidden=o>=d.toISOString().slice(0,10);n+=!l.hidden}
+document.getElementById('bac0').hidden=n>0}
+</script>
 <div class="wa"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M8 10H56V44H30L16 56V44H8Z" fill="#fff"/><path d="M18 22H46M18 32H38" stroke="#2b5f42" stroke-width="5" stroke-linecap="round"/></svg><div><h3>Gli avvisi su WhatsApp</h3><p>Si può essere aggiunti al canale “Parrocchia San Giuseppe” contattando il numero: <b>in arrivo</b>.</p></div></div></div></section>
 
 <style>
@@ -399,15 +412,25 @@ for(let n=0;n<8;n++){
 // CALENDARIO PARROCCHIALE: si compila da solo con gli appuntamenti e gli orari scritti negli Avvisi (anche quelli passati) e con le feste dell'anno liturgico.
 // Per aggiungere un giorno che non e' negli Avvisi: ['anno-mese-giorno','titolo','dettagli'].
 const altri=[['2027-03-19','Festa di San Giuseppe','La festa del nostro patrono. Il programma sarà pubblicato negli avvisi.']];
+// Il programma del mese, giorno per giorno: ['ora','che cosa'] (ora vuota se non c'e'). Le Sante Messe solite non colorano il giorno; con 1 in fondo la voce si'.
+const S='Santa Messa',N='Novena di Natale',A='Adorazione eucaristica',Z='Incontro degli anziani',O='Oratorio',programma={
+'2026-12':{1:[['17.30',S]],2:[['17.30',S],['18.00',A,1]],3:[['17.30',S]],4:[['15.30',Z,1],['17.30',S]],5:[['15.00',O],['18.00',S]],
+6:[['','Seconda domenica di Avvento',1],['9.00',S],['11.00',S]],7:[['','Non c’è la Santa Messa prefestiva']],8:[['9.00',S],['11.00',S],['','Festa degli anziani',1]],9:[['17.30',S],['21.00',A,1]],10:[['17.30',S]],
+11:[['15.30',Z,1],['17.30',S],['20.30','Celebrazione penitenziale a San Bernardo',1]],12:[['15.00',O],['18.00',S],['','Oratorio in pentola: serata piemontese',1]],13:[['','Terza domenica di Avvento',1],['9.00',S],['11.00',S],['16.30','Chi mi ha toccato? Incontro famiglie',1]],
+15:[['17.30',S]],16:[['17.15',N,1],['17.30',S],['18.00',A,1]],17:[['17.15',N,1],['17.30',S]],18:[['15.30',Z,1],['17.15',N,1],['17.30',S]],19:[['15.00',O],['17.45',N,1],['18.00',S]],
+20:[['','Quarta domenica di Avvento',1],['9.00',S],['10.45',N,1],['11.00',S],['16.00','Santa Messa a Brarola',1]],21:[['17.15',N,1],['17.30',S]],22:[['17.15',N,1],['17.30',S],['20.45','Preghiera per le famiglie in Santa Maria Maggiore',1]],23:[['17.15',N,1],['17.30',S]],
+24:[['22.30','Santa Messa della Veglia di Natale e scambio degli auguri',1]],25:[['9.00',S],['11.00',S]],26:[['18.00',S]],27:[['','Festa della Sacra Famiglia',1],['9.00',S],['11.00',S]],29:[['17.30',S]],30:[['17.30',S]],31:[['18.00','Santa Messa di ringraziamento con il Te Deum',1],['20.00','Capodanno insieme all’Oratorio San Giuseppe',1]]}};
 const $=i=>document.getElementById(i),oggi=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(new Date()),ev={};
-const metti=(g,t,d,festa)=>{const l=ev[g]??=[];if(!l.some(e=>e.t===t))l.push({t,d,festa})};
+const metti=(g,t,d,festa)=>{const l=ev[g]??=[];if(!l.some(e=>e.t===t))festa?l.unshift({t,d,festa}):l.push({t,d,festa})};
 for(const e of document.querySelectorAll('#prossimi li,#passati li'))metti(e.dataset.fino||e.dataset.giorno,e.querySelector('h3').textContent,[...e.querySelector('p').cloneNode(true).childNodes]);
-for(const e of document.querySelectorAll('.pat .fe li')){const b=e.querySelectorAll('b'),s=e.querySelector('span');metti(e.dataset.fino,s?s.textContent:'Sante Messe','Ore '+b[1].textContent)}
+for(const e of document.querySelectorAll('.pat .fe li')){if(programma[e.dataset.fino.slice(0,7)])continue;const b=e.querySelectorAll('b'),s=e.querySelector('span');metti(e.dataset.fino,s?s.textContent:'Sante Messe','Ore '+b[1].textContent)}
 for(const a of altri)metti(...a);
 const feste=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114,P=(k)=>new Date(Date.UTC(y,(n/31|0)-1,n%31+1+k)).toISOString().slice(0,10);
 return[[y+'-01-01','Maria Santissima Madre di Dio'],[y+'-01-06','Epifania del Signore'],[P(-46),'Mercoledì delle Ceneri'],[P(-7),'Domenica delle Palme'],[P(-3),'Giovedì Santo'],[P(-2),'Venerdì Santo'],[P(-1),'Sabato Santo'],[P(0),'Pasqua di Risurrezione'],[P(42),'Ascensione del Signore'],[P(49),'Pentecoste'],[P(63),'Corpus Domini'],[y+'-08-15','Assunzione della Beata Vergine Maria'],[y+'-11-01','Tutti i Santi'],[y+'-11-02','Commemorazione dei fedeli defunti'],[y+'-12-08','Immacolata Concezione'],[y+'-12-25','Natale del Signore']]};
+for(const k in programma)for(const g in programma[k])(ev[k+'-'+g.padStart(2,'0')]??=[]).push({p:programma[k][g]});
 const primo=Object.keys(ev).sort()[0].slice(0,7),anni=new Set;let y=+oggi.slice(0,4),m=+oggi.slice(5,7)-1;const y0=y,m0=m;
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const tutti=()=>{$('call').classList.remove('solo');$('calpa').hidden=true};$('calpa').onclick=tutti;
 const mostra=()=>{
   if(!anni.has(y)){anni.add(y);for(const[g,t]of feste(y))metti(g,t,'',true)}
   const k=y+'-'+String(m+1).padStart(2,'0'),d1=new Date(Date.UTC(y,m,1)),n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),v=(d1.getUTCDay()+6)%7,lista=$('call');
@@ -415,11 +438,12 @@ const mostra=()=>{
   $('calp').disabled=k<=primo;$('caln').disabled=(y-y0)*12+m-m0>=12;$('calc').replaceChildren();lista.replaceChildren();
   let r;for(let i=0;i<Math.ceil((v+n)/7)*7;i++){if(i%7===0)$('calc').append(r=el('tr'));const g=i-v+1,c=el('td');r.append(c);if(g<1||g>n)continue;
     const s=k+'-'+String(g).padStart(2,'0'),e=ev[s];
-    if(e){const b=el('button',g);b.type='button';b.setAttribute('aria-label',g+': '+e.map(x=>x.t).join(', '));if(e.every(x=>x.festa))b.className='f';b.onclick=()=>{for(const x of lista.children)x.classList.toggle('su',x.dataset.g===s);lista.querySelector('.su').scrollIntoView({block:'nearest',behavior:'smooth'})};c.append(b)}else c.append(el('span',g));
+    if(e){const b=el('button',g);b.type='button';b.setAttribute('aria-label',g+': '+e.map(x=>x.t||x.p.map(q=>q.join(' ').replace(/ 1$/,'')).join(', ')).join(', '));b.className=e.some(x=>x.t&&!x.festa||x.p?.some(q=>q[2]))?'':e.some(x=>x.festa)?'f':'q';b.onclick=()=>{if(s<oggi)tutti();for(const x of lista.children)x.classList.toggle('su',x.dataset.g===s);lista.querySelector('.su').scrollIntoView({block:'nearest',behavior:'smooth'})};c.append(b)}else c.append(el('span',g));
     if(s===oggi){c.className='dioggi';c.setAttribute('aria-current','date')}
     if(e){const li=el('li');li.dataset.g=s;if(s<oggi)li.className='pa';li.append(el('b',g,'n'));const w=el('div');w.append(el('small',new Date(Date.UTC(y,m,g)).toLocaleDateString('it-IT',{timeZone:'UTC',weekday:'long'})));
-      for(const x of e){w.append(el('h4',x.t));if(x.d.length){const q=el('p');typeof x.d==='string'?q.textContent=x.d:q.append(...x.d.map(z=>z.cloneNode(true)));w.append(q)}}li.append(w);lista.append(li)}
+      for(const x of e){if(x.p){const u=el('ul',null,'pr');for(const[o,t,z]of x.p){const i=el('li',null,z?'z':'');i.append(el('span',o),el('span',t));u.append(i)}w.append(u);continue}w.append(el('h4',x.t));if(x.d.length){const q=el('p');typeof x.d==='string'?q.textContent=x.d:q.append(...x.d.map(z=>z.cloneNode(true)));w.append(q)}}li.append(w);lista.append(li)}
   }
+  {const q=y===y0&&m===m0&&lista.querySelector('.pa')&&lista.querySelector('li:not(.pa)');lista.classList.toggle('solo',!!q);$('calpa').hidden=!q;lista.scrollTop=0}
   $('cal0').hidden=!!lista.children.length;
 };
 const vai=q=>{m+=q;if(m<0){m=11;y--}else if(m>11){m=0;y++}mostra()};
@@ -467,6 +491,8 @@ nav{gap:7px;padding-block:10px 11px}nav a{border-radius:4px;font-weight:500;padd
 #call{list-style:none;margin:0;padding:0}#call li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:14px 10px;border-top:1px solid #2a191b33;scroll-margin:130px}#call li:first-child{border-top:0}#call .su{background:#fbe6b0}#call b.n{font:500 36px/1 Bodoni,Georgia,serif;font-variant-numeric:lining-nums;color:#8f3d2a}#call small{color:#5c4a4c}#call h4{margin:2px 0 0;font:500 22px/1.25 Jost,sans-serif}#call p{margin:.25em 0 .4em;font-size:17px}#call .pa b.n,#call .pa h4{color:#6a5a5c}
 .cals{margin:26px 0 0;padding-top:18px;border-top:1px solid #2a191b33;max-width:none}.cals b{display:block}
 @media(max-width:860px){.calg{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){#calb{width:100%}}
+#cal td button.q{background:none;font-weight:400}#cal td button.q:hover{background:#0001}#call.solo .pa{display:none}#calpa{min-height:46px;margin-bottom:12px;padding:8px 18px;border:1px solid #2a191b;border-radius:3px;background:none;color:inherit;font:inherit;font-size:17px;cursor:pointer}@media(min-width:861px){#call{max-height:620px;overflow-y:auto;padding-right:10px}}#call .pr{list-style:none;margin:4px 0 6px;padding:0}#call .pr li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:3px 0;border:0;font-size:18px;line-height:1.4}#call .pr .z{font-weight:700}#call .pr span:first-child:empty{display:none}#call .pr span:first-child:empty+span{grid-column:1/-1}
+#bacheca{margin-top:60px;border-top:1px solid var(--line);padding-top:40px}#bacheca .tst{margin-bottom:26px}.bac{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:34px 30px}.bac button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:none;cursor:zoom-in;transition:box-shadow .15s}.bac button:hover{box-shadow:0 10px 26px #2a191b40}.bac img{display:block;width:100%;height:auto}.bac h4{margin:14px 0 0;font:500 23px/1.2 Jost,sans-serif}.bac p{margin:.3em 0 0;font-size:17px}@media(max-width:560px){.bac{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.bac h4{font-size:20px}}
 #galleria h2{font-size:30px;margin:0}#oratorio>svg{opacity:.35}
 html{scroll-padding-top:69px}@media(min-width:1000px){html{scroll-padding-top:125px}}@media(max-height:560px){html{scroll-padding-top:0}}
 </style>
@@ -602,7 +628,7 @@ const segna=()=>{const p=pos();$('gconta').textContent=n?(p+1)+' di '+n:'';$('gp
 const vai=k=>g.scrollTo({left:(pos()+k)*g.clientWidth,behavior:'smooth'});
 const apri=(k,titolo,l=foto[k])=>{
   n=l.length;$('gtit').textContent=titolo;g.replaceChildren();
-  for(const[f,t]of l){const x=document.createElement('figure'),v=f.endsWith('.mp4'),i=v?document.createElement('video'):new Image,c=document.createElement('figcaption');if(v){i.controls=i.playsInline=true;i.preload='none';i.poster='immagini/'+f.replace('mp4','jpg');i.setAttribute('aria-label',t)}else{i.loading='lazy';i.alt=t}i.src='immagini/'+f;c.textContent=t;if(f.includes('-doc-')){const a=document.createElement('a');a.href=i.src;a.target='_blank';a.textContent='Ingrandisci';c.append(' ',a)}x.append(i,c);g.append(x)}
+  for(const[f,t]of l){const x=document.createElement('figure'),v=f.endsWith('.mp4'),i=v?document.createElement('video'):new Image,c=document.createElement('figcaption');if(v){i.controls=i.playsInline=true;i.preload='none';i.poster='immagini/'+f.replace('mp4','jpg');i.setAttribute('aria-label',t)}else{i.loading='lazy';i.alt=t}i.src='immagini/'+f;c.textContent=t;if(f.includes('-doc-')||f.startsWith('locandina-')){const a=document.createElement('a');a.href=i.src;a.target='_blank';a.textContent='Ingrandisci';c.append(' ',a)}x.append(i,c);g.append(x)}
   if(!n){const p=document.createElement('p');p.className='vuota';p.textContent='Le prime foto arriveranno presto.';g.append(p)}
   d.querySelector('footer').hidden=n<2;d.showModal();g.scrollLeft=0;segna();
 };
@@ -623,6 +649,7 @@ for(const k in locali){
   b.append(l.firstElementChild);b.insertAdjacentHTML('beforeend','<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></span>');
   l.prepend(b);b.onclick=()=>apri(k,h,locali[k]);
 }
+for(const b of document.querySelectorAll('.bac button')){const i=b.firstElementChild;b.onclick=()=>apri('','Bacheca',[[i.getAttribute('src').slice(9),b.closest('li').querySelector('h4').textContent]])}
 for(const k in foto){
   const s=$(k),b=document.createElement('button'),h=s.querySelector('h2,h3').textContent;b.className='fg';b.type='button';
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Fotogallery';
