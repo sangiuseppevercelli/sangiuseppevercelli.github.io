@@ -333,7 +333,8 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 #galleria{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;margin:0;padding:0;background:#160f10;color:#fff}#galleria::backdrop{background:#160f10}#galleria[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #galleria .gt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(4vw,16px)}#galleria h2{font-size:26px;margin:0}
 #galleria button{min-width:48px;min-height:48px;border:2px solid #ffffff88;border-radius:4px;background:none;color:#fff;font:700 18px Atkinson,Verdana,sans-serif;cursor:pointer;padding:4px 16px;flex:none}
-#gfoto{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#gfoto figure{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:0 max(4vw,16px);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;text-align:center}#gfoto img,#gfoto video{width:100%;height:100%;object-fit:contain}#gfoto img[src*='veloces-giocatore']{object-fit:scale-down}#gfoto figcaption{font-size:17px;min-height:1.6em}
+#gfoto{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#gfoto figure{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:0 max(4vw,16px);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;text-align:center}#gfoto img,#gfoto video{width:100%;height:100%;object-fit:contain}#gfoto img[src*='veloces-giocatore'],#gfoto img[src*='stemma-maglia']{object-fit:scale-down}#gfoto figcaption{font-size:17px;min-height:1.6em}
+#gfoto figcaption a{color:#ecc666;display:inline-block;padding:10px 8px}
 #gfoto .vuota{margin:auto;padding:20px;max-width:34ch;text-align:center;font-size:22px}
 #galleria footer[hidden]{display:none}#galleria footer{display:flex;justify-content:center;align-items:center;gap:18px;padding:12px}#gconta{min-width:5em;text-align:center}
 </style>
@@ -422,6 +423,7 @@ nav{gap:7px;padding-block:10px 11px}nav a{border-radius:4px;font-weight:500;padd
 .dc{margin-top:48px}.dc summary{font:500 clamp(22px,2.4vw,28px)/1.2 Jost,sans-serif;min-height:64px;padding:12px 26px;background:#5f4639;color:#fff;border-color:#5f4639}.dc summary:hover{background:#4d382d}.cp.dc>div{background:#f3ead9}.dc p{margin:0 0 .9em;max-width:70ch}.dc p:last-child{margin:0}.dc a{color:#8f3d2a}
 .sab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(28px,5vw,72px);background:#efe9df;color:#2a191b;border-radius:8px;padding:clamp(24px,3.2vw,40px);margin-top:44px}.sab h3{font-size:clamp(28px,3.4vw,38px);color:#8f3d2a;margin:0 0 .4em}.sab p{margin:0;font-size:20px;line-height:1.55}.sabn{grid-column:1/-1;border-top:1px solid #2a191b40;padding-top:20px;display:grid;grid-template-columns:inherit;gap:12px clamp(28px,5vw,72px)}#oratorio .sab a{color:#8f3d2a}#centro-estivo{scroll-margin-top:130px}.sab b{font:500 clamp(23px,2.3vw,28px)/1.35 Jost,sans-serif}@media(max-width:640px){.sab{grid-template-columns:minmax(0,1fr)}}
 .cpb{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:32px}.cpb button{display:flex;align-items:center;justify-content:space-between;max-width:100%;min-height:58px;padding:10px 24px;border:1px solid #ecc666;border-radius:3px;background:#ecc666;color:#2a191b;font-family:inherit;font-weight:700;font-size:20px;line-height:1.3;text-align:left;cursor:pointer}.cpb button:hover{background:#f3d37f}.cpb button::after{content:"";flex:none;width:8px;height:8px;margin:-4px 2px 0 14px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.cpb button[aria-expanded=true]::after{margin-top:4px;transform:rotate(225deg)}.cpp{background:#fff;color:#2a191b;border-radius:3px;margin-top:14px;padding:clamp(20px,3vw,34px)}#orari .cpp h3{font-size:26px}.chcp{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 30px}.chcp li{display:flex;flex-direction:column}.chcp img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}.chcp small{margin-top:6px;font-size:14px;line-height:1.4;color:#5c5557}#orari .chcp small a{display:inline;min-height:0;padding:0;margin:0;font:inherit;color:inherit}.chcp h4{margin:16px 0 0;font:500 24px/1.2 Jost,sans-serif}.chcp p{margin:.5em 0 0;font-size:18px}.chcp .lu{margin-top:.2em;color:#5c5557;font-size:17px}.chcp .pa{margin-top:auto;padding-top:16px}#orari .chcp .te a{display:flex;align-items:center;width:max-content;min-height:44px;font:500 21px/1.3 Jost,sans-serif;color:#8f3d2a}.chcp .pa b{display:block;font:500 21px/1.3 Jost,sans-serif;color:#8f3d2a}@media(max-width:900px){.chcp{grid-template-columns:minmax(0,1fr);max-width:520px}}@media(max-width:640px){.cpb button{width:100%}}
+#storia .apl{padding:0}#storia .apl .ampia{margin:0}#parrocchia #storia .apl+.dida{margin:10px 0 36px!important}#storia .apl span svg{width:22px;height:22px}
 #galleria h2{font-size:30px;margin:0}#oratorio>svg{opacity:.35}
 html{scroll-padding-top:69px}@media(min-width:1000px){html{scroll-padding-top:125px}}@media(max-height:560px){html{scroll-padding-top:0}}
 </style>
@@ -443,7 +445,63 @@ const foto={
   coro:[],
   cinelux:[['cinema-lux-sala.jpg','La sala e lo schermo del Cinema Lux'],['cinema-lux-proiettori.jpg','I proiettori a pellicola nella cabina di proiezione'],['cine-lux-concerto.jpg','La sala durante la serata benefica del 12 aprile 2026'],['cine-lux.jpg','L’edificio del Cinema Lux']],
   sacramenti:[],
-  storia:[['parrocchia-dall-alto.jpg','Da sinistra: il Cinema Lux, l’oratorio, il campanile e la chiesa'],['apertura.jpg','La parrocchia vista dall’alto']],
+  storia:[['parrocchia-dall-alto.jpg','Da sinistra: il Cinema Lux, l’oratorio, il campanile e la chiesa'],['apertura.jpg','La parrocchia vista dall’alto'],
+    ['storia-giovane-in-talare.jpg','Un giovane in talare'],
+    ['storia-giovane-in-talare-cortile.jpg','Un giovane in talare, in cortile'],
+    ['storia-in-viaggio.jpg','Un sorriso in viaggio'],
+    ['storia-sacerdote-tra-i-sassi.jpg','Tra i sassi'],
+    ['storia-sacerdote-con-due-donne.jpg','Davanti a casa'],
+    ['storia-gruppo-famiglie.jpg','In festa con le famiglie'],
+    ['storia-vescovo-e-bambini.jpg','Il vescovo con i sacerdoti e i bambini'],
+    ['storia-veloces-csi-1954-55.jpg','Veloces, Campionati Provinciali C.S.I., 1954-55'],
+    ['storia-veloces-quattro.jpg','In campo con la maglia della Veloces'],
+    ['storia-stemma-maglia.jpg','Lo stemma sulla maglia'],
+    ['storia-ragazzi-libertas.jpg','I ragazzi con la maglia della Libertas'],
+    ['storia-ciclisti-veloces.jpg','I ciclisti con la maglia della Veloces Vercelli'],
+    ['storia-ciclisti-arrivo.jpg','I ciclisti tra il pubblico'],
+    ['storia-bici-montagna.jpg','In bicicletta in montagna'],
+    ['storia-amici.jpg','Un gruppo di amici'],
+    ['storia-montagna-gruppo.jpg','In montagna'],
+    ['storia-montagna-tre.jpg','In montagna, con corda e piccozze'],
+    ['storia-montagna-panca.jpg','Una sosta in montagna'],
+    ['storia-cascata-1963.jpg','La cascata del lago Gabiet, 15 agosto 1963'],
+    ['storia-croce-in-vetta.jpg','Con la croce, in montagna'],
+    ['storia-messa-colori.jpg','La Santa Messa concelebrata'],
+    ['storia-messa-bianco-nero-1.jpg','La Santa Messa concelebrata'],
+    ['storia-messa-bianco-nero-2.jpg','La Santa Messa concelebrata'],
+    ['storia-gruppo-ingresso-1.jpg','Foto di gruppo davanti all’ingresso'],
+    ['storia-gruppo-ingresso-2.jpg','Foto di gruppo davanti all’ingresso'],
+    ['storia-gruppo-bianco-nero.jpg','Foto di gruppo davanti all’ingresso'],
+    ['storia-tavolata.jpg','A tavola insieme'],
+    ['storia-pranzo.jpg','A pranzo insieme'],
+    ['storia-vescovo-ritratto.jpg','Ritratto'],
+    ['storia-vescovo-pastorale.jpg','Monsignor Luigi Locati'],
+    ['storia-piazza.jpg','In piazza, tra la gente'],
+    ['storia-locati-san-pietro.jpg','Monsignor Luigi Locati'],
+    ['storia-papa-1.jpg','L’incontro con il Papa'],
+    ['storia-papa-2.jpg','Con il Papa'],
+    ['storia-papa-3.jpg','Con il Papa'],
+    ['storia-doc-salone-prima-pietra.jpg','Bollettino parrocchiale: la benedizione della prima pietra del Salone Parrocchiale nella festa di San Giuseppe, 1950'],
+    ['storia-doc-salone-1950.jpg','Settembre 1950, il resoconto del canonico Giovanni Picco sul Salone Parrocchiale, con il disegno del salone-teatro'],
+    ['storia-doc-nuovi-sacerdoti.jpg','L’Eusebiano: gli auguri ai nuovi sacerdoti, tra cui don Luigi Locati'],
+    ['storia-doc-don-locati.jpg','Don Luigi Locati nella pagina dei nuovi sacerdoti'],
+    ['storia-doc-novello-sacerdote.jpg','Bollettino parrocchiale: la Messa del novello sacerdote don Luigi Locati, il 4 luglio 1952'],
+    ['storia-doc-campo-sportivo-1953.jpg','Agosto 1953, il progetto del Campo Polisportivo'],
+    ['storia-doc-attivita-calcistica.jpg','Riprende all’Oratorio l’attività calcistica'],
+    ['storia-doc-cinema-estate.jpg','I film dell’estate al Cinema-Oratorio e i progetti per l’estate'],
+    ['storia-doc-cinema-prezzi.jpg','I prezzi del Cinema Oratorio San Giuseppe, in lire'],
+    ['storia-doc-gita-varese.jpg','La gara di catechismo e la gita a Varese'],
+    ['storia-doc-gara-catechismo.jpg','La gara di catechismo e i chierichetti a Torino'],
+    ['storia-doc-orari.jpg','Gli orari delle Messe di allora'],
+    ['storia-doc-parola-parroco.jpg','La parola del canonico Giovanni Picco per la Quaresima'],
+    ['storia-doc-lo-sapevate.jpg','“Lo sapevate mamme?”, una curiosità del bollettino'],
+    ['storia-doc-onorificenza.jpg','14 dicembre 2005, la Stella d’argento del Kenya alla memoria di monsignor Locati (fonte: MISNA)'],
+    ['storia-ricordo-messa-2.jpg','18 ottobre 2015, la Santa Messa in ricordo di monsignor Locati'],
+    ['storia-ricordo-messa-1.jpg','18 ottobre 2015, la Santa Messa in ricordo di monsignor Locati'],
+    ['storia-ricordo-targa.jpg','18 ottobre 2015, la benedizione della targa in memoria di monsignor Locati'],
+    ['storia-ricordo-pranzo-1.jpg','18 ottobre 2015, il pranzo degli oratoriani di ieri e di oggi'],
+    ['storia-ricordo-pranzo-2.jpg','18 ottobre 2015, il pranzo degli oratoriani di ieri e di oggi'],
+    ['storia-ricordo-pranzo-3.jpg','18 ottobre 2015, il pranzo degli oratoriani di ieri e di oggi']],
   veloces:[
     ['veloces-titolo-convivio.jpg','Natale 1975, si ritrovano gli ex calciatori della Veloces: ci sono anche Silvio Piola e Ferraris II'],
     ['veloces-campo-chiesa.jpg','Sul campo, con la chiesa di San Giuseppe sullo sfondo'],
@@ -496,7 +554,7 @@ const segna=()=>{const p=pos();$('gconta').textContent=n?(p+1)+' di '+n:'';$('gp
 const vai=k=>g.scrollTo({left:(pos()+k)*g.clientWidth,behavior:'smooth'});
 const apri=(k,titolo,l=foto[k])=>{
   n=l.length;$('gtit').textContent=titolo;g.replaceChildren();
-  for(const[f,t]of l){const x=document.createElement('figure'),v=f.endsWith('.mp4'),i=v?document.createElement('video'):new Image,c=document.createElement('figcaption');if(v){i.controls=i.playsInline=true;i.preload='none';i.poster='immagini/'+f.replace('mp4','jpg');i.setAttribute('aria-label',t)}else{i.loading='lazy';i.alt=t}i.src='immagini/'+f;c.textContent=t;x.append(i,c);g.append(x)}
+  for(const[f,t]of l){const x=document.createElement('figure'),v=f.endsWith('.mp4'),i=v?document.createElement('video'):new Image,c=document.createElement('figcaption');if(v){i.controls=i.playsInline=true;i.preload='none';i.poster='immagini/'+f.replace('mp4','jpg');i.setAttribute('aria-label',t)}else{i.loading='lazy';i.alt=t}i.src='immagini/'+f;c.textContent=t;if(f.includes('-doc-')){const a=document.createElement('a');a.href=i.src;a.target='_blank';a.textContent='Ingrandisci';c.append(' ',a)}x.append(i,c);g.append(x)}
   if(!n){const p=document.createElement('p');p.className='vuota';p.textContent='Le prime foto arriveranno presto.';g.append(p)}
   d.querySelector('footer').hidden=n<2;d.showModal();g.scrollLeft=0;segna();
 };
@@ -521,7 +579,7 @@ for(const k in foto){
   const s=$(k),b=document.createElement('button'),h=s.querySelector('h2,h3').textContent;b.className='fg';b.type='button';
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Fotogallery';
   b.setAttribute('aria-label','Fotogallery: '+h);b.onclick=()=>apri(k,h);
-  if(k==='centro-estivo'||k==='pizza-cinema'||k==='storia')s.append(b);else if(k==='catechismo'||k==='chierichetti'||k==='pranzi'||k==='anziani'||k==='pellegrinaggi'){const m=s.querySelector('.gr');b.className='apl';b.innerHTML='<span aria-hidden="true">'+b.firstElementChild.outerHTML+'</span>';m.before(b);b.prepend(m)}else if(k==='parrocchia')$('storia').before(b);else if(k==='veloces')s.querySelector('.g>div').append(b);else{const i=s.querySelector('.in'),f=i.querySelector(':scope>footer');f?f.before(b):i.append(b)}
+  if(k==='centro-estivo'||k==='pizza-cinema')s.append(b);else if(k==='catechismo'||k==='chierichetti'||k==='pranzi'||k==='anziani'||k==='pellegrinaggi'||k==='storia'){const m=s.querySelector('.gr,.ampia');b.className='apl';b.innerHTML='<span aria-hidden="true">'+b.firstElementChild.outerHTML+'</span>';m.before(b);b.prepend(m)}else if(k==='parrocchia')$('storia').before(b);else if(k==='veloces')s.querySelector('.g>div').append(b);else{const i=s.querySelector('.in'),f=i.querySelector(':scope>footer');f?f.before(b):i.append(b)}
 }
 g.addEventListener('scroll',segna,{passive:true});g.addEventListener('scroll',()=>g.querySelectorAll('video').forEach(v=>v.pause()),{passive:true});d.addEventListener('close',()=>g.querySelectorAll('video').forEach(v=>v.pause()));$('gprima').onclick=()=>vai(-1);$('gdopo').onclick=()=>vai(1);$('gchiudi').onclick=()=>d.close();
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')vai(-1);if(e.key==='ArrowRight')vai(1)});
