@@ -340,7 +340,7 @@ document.getElementById('bac0').hidden=n>0}
 </style>
 <section id="veloces" class="band"><svg class="palla" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#2a191b" stroke-width="5"/><path d="M100 66 132 90 120 128H80L68 90Z" fill="#2a191b"/><path d="M100 66V34M132 90 163 79M120 128 139 155M80 128 61 155M68 90 37 79" stroke="#2a191b" stroke-width="5"/><path d="M78 8Q100 0 122 8L127 27 100 38 73 27ZM191 73Q198 100 188 126L170 119 160 84 172 67ZM153 180Q130 197 108 196L117 172 139 151 158 158ZM47 180Q70 197 92 196L83 172 61 151 42 158ZM9 73Q2 100 12 126L30 119 40 84 28 67Z" fill="#2a191b"/></svg>
 <div class="in"><h2>S.G. Veloces</h2><div class="g">
-<div><p style="font-size:21px;margin-top:0"><strong>San Giuseppe – Veloces</strong></p><p>Un nome storico del calcio vercellese è tornato sul campo dell’oratorio. Un gruppo di amici ed ex giocatori l’ha fatto rinascere insieme alla parrocchia, e il 10 dicembre 2026 è nata ufficialmente la nuova associazione sportiva.</p><p>Rinascendo, la Veloces ha aggiunto al suo nome quello di San Giuseppe. È una scelta che dice chi siamo: per la nostra parrocchia lo sport è parte viva della pastorale. Sul campo i ragazzi crescono, imparano a stare insieme e trovano una comunità.</p><p>Si riparte dai più piccoli: l’obiettivo è formare una squadra giovanile tra il 2027 e il 2028. Con “Veloces for Africa” sono già arrivate scarpe da calcio per i ragazzi delle comunità che giocano da noi nel fine settimana.</p>
+<div><img class="gr" src="immagini/veloces-veterani.jpg" width="1600" height="1030" loading="lazy" alt="Gli ex giocatori schierati in campo con la maglia dell’U.S. Veloces"><p style="font-size:21px;margin-top:0"><strong>San Giuseppe – Veloces</strong></p><p>Un nome storico del calcio vercellese è tornato sul campo dell’oratorio. Un gruppo di amici ed ex giocatori l’ha fatto rinascere insieme alla parrocchia, e il 10 dicembre 2026 è nata ufficialmente la nuova associazione sportiva.</p><p>Rinascendo, la Veloces ha aggiunto al suo nome quello di San Giuseppe. È una scelta che dice chi siamo: per la nostra parrocchia lo sport è parte viva della pastorale. Sul campo i ragazzi crescono, imparano a stare insieme e trovano una comunità.</p><p>Si riparte dai più piccoli: l’obiettivo è formare una squadra giovanile tra il 2027 e il 2028. Con “Veloces for Africa” sono già arrivate scarpe da calcio per i ragazzi delle comunità che giocano da noi nel fine settimana.</p>
 <div class="pres"><p>Per informazioni: Tony Negro, presidente</p><a class="tl" href="tel:+393333234921">333&nbsp;3234921</a></div></div>
 <div><h3>Ne hanno parlato</h3><ul class="art">
 <li><a href="https://lasesia.vercelli.it/sport/2026/12/11/news/vercelli-rinasce-la-veloces-il-calcio-torna-al-san-giuseppe-131182/"><b>Rinasce la Veloces, il calcio torna al San Giuseppe</b><small>La Sesia, 11 dicembre 2026</small></a></li>
@@ -556,6 +556,7 @@ nav{gap:7px;padding-block:10px 11px}nav a{border-radius:4px;font-weight:500;padd
 .libp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:22px 0}#attivita .lib{display:inline-flex;align-items:center;gap:10px;margin:0;background:#ecc666;color:#2a191b}.lib svg{width:22px;height:22px;flex:none}#attivita .lib svg{width:22px;border-radius:0}.lib[aria-disabled]{opacity:.62;cursor:default}
 .ver .eco{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:20px 0 6px}.ver .eco li{display:block;padding:18px 22px 20px;background:#f6f1e6;color:#2a191b;border:0;border-top:5px solid var(--k);border-radius:4px}.ver .eco h4{margin:0}.eco p{margin:.35em 0 0}@media(max-width:640px){.ver .eco{grid-template-columns:minmax(0,1fr)}}
 .next .fgl{margin:8px 0 2px}.fgl .btn{display:inline-flex;align-items:center;gap:9px;margin:0;padding-inline:14px 18px;background:#ecc666;color:#2a191b}.fgl svg{width:22px;height:22px;flex:none}
+#veloces .gr{display:block;width:100%;height:auto;border-radius:4px;margin:0}#veloces .apl{margin:0 0 24px;padding:0}#veloces .apl span svg{width:22px;height:22px}
 #galleria h2{font-size:30px;margin:0}#oratorio>svg{opacity:.35}
 html{scroll-padding-top:69px}@media(min-width:1000px){html{scroll-padding-top:125px}}@media(max-height:560px){html{scroll-padding-top:0}}
 </style>
@@ -638,6 +639,7 @@ const foto={
     ['storia-ricordo-pranzo-2.jpg','18 ottobre 2015, il pranzo degli oratoriani di ieri e di oggi'],
     ['storia-ricordo-pranzo-3.jpg','18 ottobre 2015, il pranzo degli oratoriani di ieri e di oggi']],
   veloces:[
+    ['veloces-veterani.jpg','Gli ex di nuovo in campo con la maglia dell’U.S. Veloces'],
     ['veloces-titolo-convivio.jpg','Natale 1975, si ritrovano gli ex calciatori della Veloces: ci sono anche Silvio Piola e Ferraris II'],
     ['storia-veloces-csi-1954-55.jpg','Veloces, Campionati Provinciali C.S.I., 1954-55'],
     ['storia-veloces-quattro.jpg','In campo con la maglia della Veloces'],
@@ -672,7 +674,6 @@ const foto={
     ['veloces-ritratto-1.jpg','Un volto della Veloces'],
     ['veloces-gruppo.jpg','Il raduno della vecchia Veloces nell’ottobre 2009: Nino Masuero con un gruppo di ex (foto Cherchi)'],
     ['veloces-raduno-2009.jpg','Ottobre 2009 (foto Andrea Cherchi)'],
-    ['veloces-veterani.jpg','Gli ex di nuovo in campo con la maglia dell’U.S. Veloces'],
     ['veloces-maglia-us-veloces.jpg','Con la maglia dell’U.S. Veloces Vercelli'],
     ['veloces-cena-1.jpg','A cena insieme'],
     ['veloces-cena-2.jpg','A cena insieme'],
@@ -721,7 +722,7 @@ for(const k in foto){
   const s=$(k),b=document.createElement('button'),h=s.querySelector('h2,h3').textContent;b.className='fg';b.type='button';
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Fotogallery';
   b.setAttribute('aria-label','Fotogallery: '+h);b.onclick=()=>apri(k,h);
-  if(k==='centro-estivo'||k==='settimana-mare'||k==='pizza-cinema')s.append(b);else if(k==='catechismo'||k==='chierichetti'||k==='pranzi'||k==='anziani'||k==='cucito'||k==='pellegrinaggi'||k==='storia'){const m=s.querySelector('.gr,.ampia');b.className='apl';b.innerHTML='<span aria-hidden="true">'+b.firstElementChild.outerHTML+'</span>';m.before(b);b.prepend(m)}else if(k==='coro')s.querySelector('.chiudi').before(b);else if(k==='parrocchia')$('storia').before(b);else if(k==='veloces')s.querySelector('.g>div').append(b);else{const i=s.querySelector('.in'),f=i.querySelector(':scope>footer');f?f.before(b):i.append(b)}
+  if(k==='centro-estivo'||k==='settimana-mare'||k==='pizza-cinema')s.append(b);else if(k==='catechismo'||k==='chierichetti'||k==='pranzi'||k==='anziani'||k==='cucito'||k==='veloces'||k==='pellegrinaggi'||k==='storia'){const m=s.querySelector('.gr,.ampia');b.className='apl';b.innerHTML='<span aria-hidden="true">'+b.firstElementChild.outerHTML+'</span>';m.before(b);b.prepend(m)}else if(k==='coro')s.querySelector('.chiudi').before(b);else if(k==='parrocchia')$('storia').before(b);else{const i=s.querySelector('.in'),f=i.querySelector(':scope>footer');f?f.before(b):i.append(b)}
 }
 g.addEventListener('scroll',segna,{passive:true});g.addEventListener('scroll',()=>g.querySelectorAll('video').forEach(v=>v.pause()),{passive:true});d.addEventListener('close',()=>g.querySelectorAll('video').forEach(v=>v.pause()));$('gprima').onclick=()=>vai(-1);$('gdopo').onclick=()=>vai(1);$('gchiudi').onclick=()=>d.close();
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')vai(-1);if(e.key==='ArrowRight')vai(1)});
