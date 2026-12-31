@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 QUI = pathlib.Path(__file__).resolve().parent.parent
 USCITA = QUI / 'foglietti'
 FONTE = 'https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia='
-GIORNI = 7  # quanti giorni preparare in anticipo
+GIORNI = 8  # quanti giorni preparare in anticipo
 
 ESTRAI = r'''h => {
   const D = new DOMParser().parseFromString(h, 'text/html'), messe = new Map();
