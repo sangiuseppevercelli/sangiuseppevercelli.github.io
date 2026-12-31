@@ -67,6 +67,11 @@ def scarica(giorno):
 
 def componi(pagina, giorno, html):
     messe = pagina.evaluate(ESTRAI, html)
+    # Per restare in un foglio: via la vespertina della vigilia (per la prefestiva c'e' il foglietto del giorno dopo) e via le Messe con le stesse letture.
+    messe = [m for m in messe if 'NELLA VIGILIA' not in m['titolo'].upper()] or messe
+    uniche = {}
+    for m in messe: uniche.setdefault(re.sub(r'\W+', '', re.sub(r'<[^>]*>', '', ''.join(p['c'] for p in m['parti']))), m)
+    messe = list(uniche.values())
     if not messe or any('vangelo' not in ' '.join(p['t'].lower() for p in m['parti']) or len(m['parti']) < 3 or min(len(p['c']) for p in m['parti']) < 40 for m in messe):
         print(giorno, 'testi non ancora pubblicati o incompleti: salto'); return
     data = f"{SETTIMANA[giorno.weekday()].capitalize()} {'1º' if giorno.day == 1 else giorno.day} {MESI[giorno.month - 1]} {giorno.year}"
