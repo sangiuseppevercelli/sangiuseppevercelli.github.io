@@ -440,9 +440,11 @@ const scrivi=(a,b,c,e='')=>{document.getElementById('nd').textContent=e;document
 // FOGLIETTO DELLA SANTA MESSA: un foglio A4 con letture, salmo e Vangelo, preparato ogni notte da strumenti/foglietto.py nella cartella foglietti.
 // Due tasti: quello di oggi e quello della prossima domenica o festa (per la prefestiva). Se un foglietto mancasse, il tasto porta alla pagina delle letture della CEI.
 {const nomi={'01-01':'Maria Madre di Dio','01-06':'Epifania','08-15':'Assunzione di Maria','11-01':'Tutti i Santi','12-08':'Immacolata Concezione','12-25':'Natale'};
+// San Giuseppe, il patrono: il 19 marzo, o lunedi' 20 se il 19 e' domenica.
+const festa=n=>{const d=giorno(n),k=iso(d).slice(5),w=d.getUTCDay();return nomi[k]||(k==='03-19'&&w||k==='03-20'&&w===1?'San Giuseppe':'')};
 const metti=(id,n)=>{const a=document.getElementById(id),d=iso(giorno(n));a.href='foglietti/'+d+'.pdf';fetch(a.href,{method:'HEAD'}).then(r=>{if(!r.ok)a.href='https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia='+d.replaceAll('-','')}).catch(()=>{});return a};
-let n=1;while(giorno(n).getUTCDay()&&!nomi[iso(giorno(n)).slice(5)])n++;
-const festa=nomi[iso(giorno(n)).slice(5)];metti('foglietto',0);metti('foglietto-festa',n).lastChild.textContent='Foglietto Santa Messa '+(festa||'di domenica prossima')}
+let n=1;while(giorno(n).getUTCDay()&&!festa(n))n++;
+metti('foglietto',0);metti('foglietto-festa',n).lastChild.textContent='Foglietto Santa Messa '+(festa(n)||'di domenica prossima')}
 // Le Sante Messe feriali sono in cappella Locati, le prefestive e le festive in chiesa.
 for(let n=0;n<8;n++){
   const d=giorno(n),k=iso(d),w=d.getUTCDay(),md=k.slice(5),speciali=particolari[k]||((md==='12-24'||md==='10-31')&&w===0?[...settimana[0],...annuali[md]]:annuali[md]),nota=note[k]||noteAnnuali[md],festa=feste.includes(k.slice(5)),vigilia=feste.includes(iso(giorno(n+1)).slice(5));
