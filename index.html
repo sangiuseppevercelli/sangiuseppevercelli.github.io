@@ -96,9 +96,9 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <li data-fino="2027-01-06"><b>Mercoledì 6 gennaio</b><b>9.00 e 11.00</b><span>Epifania del Signore</span></li></ul></div>
 <div class="pat"><b class="n">19</b><strong>marzo 2027, venerdì</strong><h3>Festa di San Giuseppe</h3><p>La festa del nostro patrono. Il programma della novena e delle celebrazioni sarà pubblicato qui.</p></div></div>
 <div><div data-fino="2027-05-09"><h3 style="margin-bottom:16px">Prossimi appuntamenti</h3><ul class="ev" id="prossimi">
-<li data-da="" data-fino="2027-01-10"><b class="n">10</b><div><h3>Santa Messa a Brarola</h3><p>Domenica 10 gennaio alle 16, nella chiesa di <a href="#brarola">Santa Maria Assunta</a>.</p></div></li>
-<li data-da="" data-fino="2027-01-13"><b class="n">13</b><div><h3>Adorazione eucaristica</h3><p>Mercoledì 13 gennaio alle 21, in chiesa.</p></div></li>
-<li data-da="" data-fino="2027-01-17"><b class="n">17</b><div><h3>Udito parlare di Gesù</h3><p>Domenica 17 gennaio alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
+<li data-da="" data-fino="2027-01-10" data-mese><b class="n">10</b><div><h3>Santa Messa a Brarola</h3><p>Domenica 10 gennaio alle 16, nella chiesa di <a href="#brarola">Santa Maria Assunta</a>.</p></div></li>
+<li data-da="" data-fino="2027-01-13" data-mese><b class="n">13</b><div><h3>Adorazione eucaristica</h3><p>Mercoledì 13 gennaio alle 21, in chiesa.</p></div></li>
+<li data-da="" data-fino="2027-01-17" data-mese><b class="n">17</b><div><h3>Udito parlare di Gesù</h3><p>Domenica 17 gennaio alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
 <li data-da="2027-01-18" data-fino="2027-02-21" hidden><b class="n">21</b><div><h3>La fama di Gesù</h3><p>Domenica 21 febbraio alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
 <li data-da="2027-02-22" data-fino="2027-04-11" hidden><b class="n">11</b><div><h3>Il mantello e la tangibilità</h3><p>Domenica 11 aprile alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
 <li data-da="2027-04-12" data-fino="2027-05-09" hidden><b class="n">9</b><div><h3>La relazione personale e tutta la verità</h3><p>Domenica 9 maggio alle 16.30, in chiesa. Ciclo di catechesi per adulti <a href="#adulti">“Chi mi ha toccato?”</a></p></div></li>
@@ -116,6 +116,7 @@ h1{font-size:clamp(38px,5.6vw,72px);max-width:9em}header .t>p{font-size:21px;mar
 <ul class="bac">
 <li data-scade="2026-12-31"><button type="button"><img src="immagini/locandina-capodanno-2026.jpg" width="1131" height="1600" loading="lazy" alt="Locandina: Capodanno, festeggiamo insieme il 31 dicembre alle 20.00 all’Oratorio San Giuseppe"></button><h4>Capodanno insieme</h4><p>Giovedì 31 dicembre alle 20.00, all’Oratorio San Giuseppe.</p></li>
 <li data-scade="2027-01-18"><button type="button"><img src="immagini/locandina-la-luce-del-mondo.jpg" width="1132" height="1600" loading="lazy" alt="Locandina del film d’animazione La luce del mondo, al Movie Planet di Borgo Vercelli"></button><h4>La luce del mondo</h4><p>Il film al Movie Planet di Borgo Vercelli: sabato 16 e domenica 17 gennaio alle 15.00, lunedì 18 alle 19.00. <a href="https://www.lucedelmondofilm.it" target="_blank" rel="noopener">Informazioni sul film</a></p></li>
+<li data-scade="2027-01-31"><button type="button"><img src="immagini/locandina-calendario-gennaio-2027.jpg" width="1131" height="1600" loading="lazy" alt="Il calendario parrocchiale di gennaio 2027"></button><h4>Calendario di gennaio</h4><p>Le Sante Messe e gli appuntamenti del mese.</p></li>
 <li data-scade="2026-12-31"><button type="button"><img src="immagini/locandina-calendario-dicembre-2026.jpg" width="1131" height="1600" loading="lazy" alt="Il calendario parrocchiale di dicembre 2026"></button><h4>Calendario di dicembre</h4><p>Le Sante Messe e gli appuntamenti del mese.</p></li>
 </ul><p id="bac0" hidden>In questo momento non ci sono locandine.</p></div>
 <script>
@@ -461,17 +462,22 @@ for(let n=0;n<8;n++){
 // CALENDARIO PARROCCHIALE: si compila da solo con gli appuntamenti e gli orari scritti negli Avvisi (anche quelli passati) e con le feste dell'anno liturgico.
 // Per aggiungere un giorno che non e' negli Avvisi: ['anno-mese-giorno','titolo','dettagli'].
 const altri=[['2027-03-19','Festa di San Giuseppe','La festa del nostro patrono. Il programma sarà pubblicato negli avvisi.']];
-// Il programma del mese, giorno per giorno: ['ora','che cosa'] (ora vuota se non c'e'). Le Sante Messe solite non colorano il giorno; con 1 in fondo la voce si'.
+// Il programma del mese, giorno per giorno: ['ora','che cosa'] (ora vuota se non c'e'). Le Sante Messe solite non colorano il giorno; con 1 in fondo la voce si'. Se un avviso e' gia' nel programma del mese, metti data-mese nel suo <li> per non ripeterlo.
 const S='Santa Messa',N='Novena di Natale',A='Adorazione eucaristica',Z='Incontro degli anziani',O='Oratorio',programma={
 '2026-12':{1:[['17.30',S]],2:[['17.30',S],['18.00',A,1]],3:[['17.30',S]],4:[['15.30',Z,1],['17.30',S]],5:[['15.00',O],['18.00',S]],
 6:[['','Seconda domenica di Avvento',1],['9.00',S],['11.00',S]],7:[['','Non c’è la Santa Messa prefestiva']],8:[['9.00',S],['11.00',S],['','Festa degli anziani',1]],9:[['17.30',S],['21.00',A,1]],10:[['17.30',S]],
 11:[['15.30',Z,1],['17.30',S],['20.30','Celebrazione penitenziale a San Bernardo',1]],12:[['15.00',O],['18.00',S],['','Oratorio in pentola: serata piemontese',1]],13:[['','Terza domenica di Avvento',1],['9.00',S],['11.00',S],['16.30','Chi mi ha toccato? Incontro famiglie',1]],
 15:[['17.30',S]],16:[['17.15',N,1],['17.30',S],['18.00',A,1]],17:[['17.15',N,1],['17.30',S]],18:[['15.30',Z,1],['17.15',N,1],['17.30',S]],19:[['15.00',O],['17.45',N,1],['18.00',S]],
 20:[['','Quarta domenica di Avvento',1],['9.00',S],['10.45',N,1],['11.00',S],['16.00','Santa Messa a Brarola',1]],21:[['17.15',N,1],['17.30',S]],22:[['17.15',N,1],['17.30',S],['20.45','Preghiera per le famiglie in Santa Maria Maggiore',1]],23:[['17.15',N,1],['17.30',S]],
-24:[['22.30','Santa Messa della Veglia di Natale e scambio degli auguri',1]],25:[['9.00',S],['11.00',S]],26:[['18.00',S]],27:[['','Festa della Sacra Famiglia',1],['9.00',S],['11.00',S]],29:[['17.30',S]],30:[['17.30',S]],31:[['18.00','Santa Messa di ringraziamento con il Te Deum',1],['20.00','Capodanno insieme all’Oratorio San Giuseppe',1]]}};
+24:[['22.30','Santa Messa della Veglia di Natale e scambio degli auguri',1]],25:[['9.00',S],['11.00',S]],26:[['18.00',S]],27:[['','Festa della Sacra Famiglia',1],['9.00',S],['11.00',S]],29:[['17.30',S]],30:[['17.30',S]],31:[['18.00','Santa Messa di ringraziamento con il Te Deum',1],['20.00','Capodanno insieme all’Oratorio San Giuseppe',1]]},
+'2027-01':{1:[['9.00',S],['11.00',S]],2:[['18.00',S]],3:[['9.00',S],['11.00',S]],5:[['18.00','Santa Messa prefestiva dell’Epifania']],6:[['9.00',S],['11.00',S]],7:[['17.30',S]],8:[['15.30',Z,1],['17.30',S]],9:[['18.00',S]],
+10:[['9.00',S],['10.00','Riparte il catechismo',1],['11.00',S],['','Oratombolando',1],['','Incontro famiglie',1],['16.00','Santa Messa a Brarola',1]],12:[['17.30',S]],13:[['17.30',S],['21.00',A,1]],14:[['17.30',S]],15:[['15.30',Z,1],['17.30',S]],
+16:[['15.30',O],['18.00',S],['','Formazione aiuto animatori',1]],17:[['9.00',S],['11.00',S],['16.30','Chi mi ha toccato? Udito parlare di Gesù',1]],19:[['17.30',S]],20:[['17.30',S],['18.00',A,1]],21:[['17.30',S]],22:[['15.30',Z,1],['17.30',S]],
+23:[['15.30',O],['18.00',S]],24:[['9.00',S],['11.00',S]],26:[['17.30',S]],27:[['17.30',S],['18.00',A,1]],28:[['17.30',S],['18.00','Punto Parola',1]],29:[['15.30',Z,1],['17.30',S],['21.00','Consiglio Parrocchiale',1]],
+30:[['15.30',O],['18.00',S],['','Oratorio in pentola',1]],31:[['9.00',S],['11.00',S]]}};
 const $=i=>document.getElementById(i),oggi=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(new Date()),ev={};
 const metti=(g,t,d,festa)=>{const l=ev[g]??=[];if(!l.some(e=>e.t===t))festa?l.unshift({t,d,festa}):l.push({t,d,festa})};
-for(const e of document.querySelectorAll('#prossimi li,#passati li'))metti(e.dataset.fino||e.dataset.giorno,e.querySelector('h3').textContent,[...e.querySelector('p').cloneNode(true).childNodes]);
+for(const e of document.querySelectorAll('#prossimi li:not([data-mese]),#passati li'))metti(e.dataset.fino||e.dataset.giorno,e.querySelector('h3').textContent,[...e.querySelector('p').cloneNode(true).childNodes]);
 for(const e of document.querySelectorAll('.pat .fe li')){if(programma[e.dataset.fino.slice(0,7)])continue;const b=e.querySelectorAll('b'),s=e.querySelector('span');metti(e.dataset.fino,s?s.textContent:'Sante Messe','Ore '+b[1].textContent)}
 for(const a of altri)metti(...a);
 const feste=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114,P=(k)=>new Date(Date.UTC(y,(n/31|0)-1,n%31+1+k)).toISOString().slice(0,10);
